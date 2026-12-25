@@ -348,12 +348,12 @@ Chúng em xin chân thành cảm ơn!}
   1 & \svAten\newline \svAma &
     -- Thu thập, khảo sát, duyệt và tiền xử lý dữ liệu (Mục 3.1--3.3)\newline
     -- Rà soát kết quả dự đoán, hỗ trợ phân tích lỗi (Mục 3.6)\newline
-    -- \canbosung{phần việc tuần 7--9 và các mục báo cáo đã viết} & \canbosung{\%} \\ \hline
+    -- Tuần 7--9: cùng thực hiện các thí nghiệm cải tiến tuần 8; kiểm tra lại số liệu và kết quả & 100\% \\ \hline
   2 & \svBten\newline \svBma &
     -- Phát biểu bài toán, phương pháp đánh giá (Chương 2)\newline
     -- Huấn luyện, tối ưu các mô hình (Mục 3.5--3.9)\newline
     -- Xây dựng chương trình demo\newline
-    -- \canbosung{phần việc tuần 7--9 và các mục báo cáo đã viết} & \canbosung{\%} \\ \hline
+    -- Tuần 7--9: cùng thực hiện các thí nghiệm cải tiến tuần 8; bổ sung AdaBoost NumPy, cascade, mô hình v3 và đánh giá trên ảnh thực & 100\% \\ \hline
 \end{tabularx}
 \end{center}
 
@@ -1316,6 +1316,7 @@ F_1=\frac{2TP}{2TP+FP+FN},
 \qquad
 \mathrm{FPR}=\frac{FP}{FP+TN}.
 \]
+Vai trò của từng chỉ số được tóm tắt ở Bảng~\ref{tab:lydo_chon_chiso}.
 
 \begin{table}[H]
     \centering
@@ -1649,6 +1650,7 @@ Caltech-101. Đây là khảo sát dữ liệu nguồn;
 tập ảnh con $24 \times 24$ được khảo sát ở Mục~\ref{sec:eda24}.
 
 \paragraph{Phân bố nhãn hiện có.}
+Hình~\ref{fig:phanbonhan} cho biết số ảnh nguồn theo trạng thái nhãn.
 
 \begin{figure}[H]
     \centering
@@ -1678,6 +1680,7 @@ pixel trong một ảnh; \texttt{std\_gray} là độ lệch chuẩn
 cường độ pixel trong ảnh đó.
 Quá trình tính toán hoàn thành trên 13\,700 ảnh
 và không ghi nhận lỗi đọc ảnh.
+Bảng~\ref{tab:eda_tomtat} tóm tắt hai đại lượng này theo từng nguồn.
 
 \begin{table}[H]
     \centering
@@ -1704,7 +1707,7 @@ và không ghi nhận lỗi đọc ảnh.
 
 \paragraph{Phân bố độ sáng và độ phân tán cường độ xám.}
 
-Histogram được chuẩn hóa theo mật độ để so sánh
+Histogram ở Hình~\ref{fig:eda_sang_tuongphan} được chuẩn hóa theo mật độ để so sánh
 hai nguồn có số lượng ảnh khác nhau.
 Tổng diện tích histogram của mỗi nguồn bằng 1;
 trục tung không biểu diễn số ảnh.
@@ -1755,6 +1758,8 @@ giữa các nguồn.
 Hệ số Pearson mô tả quan hệ tuyến tính;
 hệ số Spearman mô tả xu hướng đồng biến hoặc
 nghịch biến theo thứ hạng.
+Kết quả được trình bày ở Bảng~\ref{tab:tuongquan_mean_std}
+và Hình~\ref{fig:quanhe_mean_std}.
 
 \begin{table}[H]
     \centering
@@ -1828,7 +1833,8 @@ nghịch biến theo thứ hạng.
 \label{sec:eda24}
 Phần này khảo sát chính tập ảnh con $24\times24$ mà mô hình sử dụng. Mọi phân tích liên
 quan đến nhãn chỉ tính trên 2\,511 mẫu của tập train, để không dùng thông tin của
-validation và test.
+validation và test. Hình~\ref{fig:eda24_mau} minh họa hai lớp, Hình~\ref{fig:eda24_lop} cho biết số mẫu
+trong từng tập.
 
 \begin{figure}[H]
   \centering
@@ -1836,6 +1842,10 @@ validation và test.
   \caption{Một số mẫu $24\times24$ chọn ngẫu nhiên từ tập train}
   \label{fig:eda24_mau}
 \end{figure}
+\textit{Nhận xét:} Dù chỉ có $24\times24$ điểm ảnh, các mẫu mặt có bố cục khá thống nhất: vùng mắt tối
+hơn trán và má, sống mũi thường sáng hơn hai bên. Đây là kiểu chênh lệch sáng--tối mà đặc trưng Haar-like đo được.
+Ngược lại, mẫu nền rất đa dạng, gồm chữ viết, đường viền, họa tiết và mảng gần như đồng nhất, nên không có
+một mẫu chung. Lớp mặt cũng có mẫu khó: đội mũ, quay nghiêng hoặc ánh sáng lệch một bên.
 
 \begin{figure}[H]
   \centering
@@ -1895,7 +1905,8 @@ theo loại đặc trưng ở Bảng~\ref{tab:eda24_tuongquan}.
 
 \subsection{Phát hiện vấn đề chất lượng dữ liệu}
 
-Kiểm tra được thực hiện trên danh mục 13\,700 ảnh nguồn.
+Kiểm tra được thực hiện trên danh mục 13\,700 ảnh nguồn;
+kết quả được tổng hợp ở Bảng~\ref{tab:kiemtra_chatluong_nguon}.
 Sau khi duyệt nguồn nền, nhóm nguồn được chọn gồm
 13\,623 ảnh: 13\,233 ảnh LFW và 390 ảnh nền Caltech-101.
 
@@ -1971,6 +1982,7 @@ x>Q_3+1{,}5IQR.
 Không ghi nhận giá trị thiếu hoặc ngoài miền hợp lệ
 ở hai đại lượng \texttt{mean\_gray} và \texttt{std\_gray}
 trên 13\,623 ảnh được chọn.
+Số ảnh vượt ngưỡng IQR được liệt kê ở Bảng~\ref{tab:ngoailai_iqr}.
 
 \begin{table}[H]
     \centering
@@ -2303,7 +2315,7 @@ trung bình số học và độ lệch chuẩn với \texttt{ddof=0}.
 ROC-AUC được tính từ điểm quyết định hoặc xác suất
 của lớp face, không tính từ nhãn dự đoán nhị phân.
 
-Hai bảng dưới đây trình bày kết quả trên phần kiểm định
+Bảng~\ref{tab:cv_accuracy_precision_f1} và Bảng~\ref{tab:cv_dr_fpr_auc} trình bày kết quả trên phần kiểm định
 của các fold. Precision, Recall và $F_1$ được tính cho
 lớp dương face, tương ứng nhãn 1.
 
@@ -2486,6 +2498,7 @@ trong khi trung bình $F_1$ qua các fold là 0,9703.
 Đây là hai cách tổng hợp khác nhau.
 
 \paragraph{Đường ROC trung bình.}
+Hình~\ref{fig:week6_cv_roc} trình bày đường ROC trung bình của các mô hình.
 ROC được tính riêng tại từng fold từ điểm dự đoán.
 Sau đó, TPR được nội suy trên lưới 500 giá trị FPR
 chung để tính đường trung bình.
@@ -2607,6 +2620,7 @@ AdaBoost có 88 lỗi thuộc 84 nhóm; SVM RBF có 75 lỗi
 thuộc 69 nhóm. Với hai mô hình này, số lỗi tối đa
 trong một nhóm là 2, cho thấy lỗi không tập trung
 vào một nhóm đơn lẻ trong tập dữ liệu đang xét.
+Bảng~\ref{tab:error_groups} liệt kê các nhóm có lỗi được ghi nhận.
 
 \begin{table}[htbp]
     \centering
@@ -2659,7 +2673,7 @@ chỉ là kết quả quan sát trên nhóm đã đánh giá.
 
 \subsection{Quan sát các ảnh dự đoán sai}
 
-Hai hình dưới đây minh họa tối đa tám FP và tám FN
+Hình~\ref{fig:errors_adaboost} và Hình~\ref{fig:errors_svm_rbf} minh họa tối đa tám FP và tám FN
 cho mỗi mô hình. Các mẫu được chọn tái lập với
 \texttt{random\_state=42}, ưu tiên những nhóm khác nhau
 trong từng mô hình. Mã chỉ số trên hình tương ứng
@@ -3137,7 +3151,7 @@ cần xét đóng góp tổng hợp của các cây. Nhóm chọn giữ
 \label{sec:hog}
 Để tách ảnh hưởng của loại đặc trưng khỏi thuật toán, HOG kết hợp SVM tuyến tính ($C=1$)
 được đánh giá trên đúng năm fold theo nhóm của tuần 6. Trong cùng lần chạy, AdaBoost và
-Random Forest được huấn luyện lại và cho kết quả trùng với tuần 6.
+Random Forest được huấn luyện lại và cho kết quả trùng với tuần 6. Bảng~\ref{tab:hog} tổng hợp kết quả.
 \begin{table}[H]
   \centering\small
   \caption{HOG + SVM tuyến tính so với Haar-like + AdaBoost và Random Forest
@@ -3188,8 +3202,10 @@ Cascade 3 tầng & 0,9794 & 0,0949 & -- \\
 \end{table}
 Bản NumPy có cùng Detection Rate với Scikit-learn; FPR cao hơn 1,01 điểm phần trăm, tương ứng 3
 trong 295 mẫu nền. Khác biệt chính giữa hai bản là tiêu chí chọn stump (Mục~\ref{subsec:lythuyet_ada}).
+Đường ROC của hai bản được so sánh ở Hình~\ref{fig:roc_numpy}.
 
 \subsection{Kết quả từng tầng của cascade}
+Bảng~\ref{tab:cascade_tang} theo dõi số mẫu còn lại sau mỗi tầng.
 \begin{table}[H]
   \centering\small
   \caption{Kết quả từng tầng cascade trên tập test ($24\times24$)}
@@ -3232,6 +3248,10 @@ vòng, dùng 100 đặc trưng (0,9960) gần tương đương dùng cả 258 đ
 \caption{Đường ROC của AdaBoost NumPy và Scikit-learn; điểm làm việc của cascade}
 \label{fig:roc_numpy}
 \end{figure}
+\textit{Nhận xét:} Hai đường ROC gần trùng nhau, phù hợp với chênh lệch ROC-AUC chỉ khoảng 0,0005, nên khả năng xếp
+hạng mẫu của hai bản tương đương. Chênh lệch FPR ở ngưỡng mặc định chỉ tương ứng 3 mẫu nền. Cascade cho quyết
+định có hoặc không, không có một điểm số chung để thay đổi ngưỡng, nên được biểu diễn bằng một điểm
+(DR 97,94\%, FPR 9,49\%) thay vì một đường.
 
 \subsection{Đường cong học tập và các đặc trưng được chọn}
 \begin{figure}[H]
@@ -3399,6 +3419,8 @@ với mục tiêu phát hiện 95\%; v1 và v2 không đạt mức này nên dù
   xác, $p=0{,}25$). OpenCV vẫn tốt hơn rõ về báo nhầm và nhanh hơn khoảng 12 lần.
 \end{itemize}
 
+Hình~\ref{fig:anhthuc_dung} minh họa một số ảnh được phát hiện đúng.
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{images/anh_thuc_dung.png}
@@ -3406,6 +3428,10 @@ với mục tiêu phát hiện 95\%; v1 và v2 không đạt mức này nên dù
   Ảnh từ Caltech-101}
   \label{fig:anhthuc_dung}
 \end{figure}
+\textit{Nhận xét:} Ở cả tám ảnh, hai bộ phát hiện đều tìm được khuôn mặt trên những phông nền khác nhau: chữ trên
+tường, lá cây, hành lang, cửa kính và phòng làm việc. Khung của v3 ôm sát vùng mắt--mũi--miệng hơn, còn khung của OpenCV rộng hơn
+và nằm bao ngoài. Đây là khác biệt về quy ước khung, cũng là lý do ngưỡng IoU được đặt ở mức 0,4. Các ảnh này chỉ có
+tính minh họa; kết luận dựa trên toàn bộ 435 ảnh ở Bảng~\ref{tab:anhthuc}.
 
 \paragraph{Phân tích lỗi.}
 \begin{figure}[H]
@@ -3443,6 +3469,7 @@ khuôn mặt, không nhận dạng danh tính.
 Đề tài có hai lựa chọn ở hai mức khác nhau. Ở mức ảnh con, AdaBoost với 258 đặc trưng được chọn
 dựa trên kiểm định chéo (Mục~\ref{subsec:week8_final_model_choice}). Ở mức ảnh đầy đủ, mô hình cuối
 là v3, vẫn là AdaBoost với Decision Stump nhưng huấn luyện trên dữ liệu mở rộng.
+Bảng~\ref{tab:doichieu_muctieu} đối chiếu kết quả ở mức ảnh con với mục tiêu ban đầu.
 \begin{table}[H]
   \centering\small
   \caption{Đối chiếu kết quả với mục tiêu đã đặt ở Bảng~\ref{tab:muctieu}}
@@ -3589,8 +3616,8 @@ python -m venv .venv
 .venv\Scripts\activate
 python -m pip install -r requirements.txt
 \end{lstlisting}
-Dữ liệu không nằm trên GitHub vì dung lượng và quyền sử dụng ảnh. Giải nén
-\path{du_lieu_nhom14.zip} vào thư mục gốc để có \path{data/processed/} và \path{data/raw/}. Riêng ứng
+Dữ liệu nằm trong tệp \path{du_lieu_nhom14.zip} ở thư mục gốc. Chạy lệnh
+\texttt{tar -xf du\_lieu\_nhom14.zip} để giải nén thành \path{data/processed/} và \path{data/raw/}. Riêng ứng
 dụng demo không cần dữ liệu này.
 
 \section{Chạy ứng dụng demo}
@@ -3612,6 +3639,7 @@ Lệnh sau huấn luyện lại các mô hình chính và so từng chỉ số v
 \begin{lstlisting}[language={},numbers=none]
 python chay_lai.py
 \end{lstlisting}
+Các kịch bản khác được liệt kê ở Bảng~\ref{tab:kichban}.
 \begin{table}[H]
   \centering\small
   \caption{Các kịch bản thực nghiệm}
@@ -3675,6 +3703,8 @@ for _ in range(self.n_estimators):
 
 \chapter{Nhật ký đóng góp của các thành viên}
 \label{pl:nhatky}
+Bảng~\ref{tab:nhatky} ghi công việc của từng thành viên theo thời gian.
+
 {\small\setlength{\LTcapwidth}{\textwidth}
 \begin{longtable}{>{\centering\arraybackslash}p{1cm} >{\centering\arraybackslash}p{2cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{7.9cm}}
 \caption{Nhật ký công việc theo tuần}\label{tab:nhatky}\\
@@ -3757,8 +3787,9 @@ for _ in range(self.n_estimators):
     6 & 13/11/2026 & \svAten, \svBten &
     Cùng rà soát báo cáo, hoàn thiện nhật ký đóng góp và chuẩn bị nội dung vấn đáp. \\
 
-    7--8 & \canbosung{ngày} & \canbosung{tên} &
-    \canbosung{việc đã làm: tối ưu, so sánh, đánh giá test (thư mục week8)} \\
+    8 & 26--27/11/2026 & \svAten, \svBten &
+    Cùng thực hiện các thí nghiệm cải tiến: chọn 128 đặc trưng bằng SelectKBest, giảm độ sâu Decision Tree,
+    tìm siêu tham số bằng kiểm định chéo lồng nhau, đánh giá AdaBoost trên tập test (thư mục \texttt{week8}). \\
 
     8 & 27/11/2026 & \svBten &
     Đưa mã nguồn, kết quả và báo cáo đến tuần 8 lên GitHub (commit \texttt{ac17145}). \\
@@ -3767,8 +3798,13 @@ for _ in range(self.n_estimators):
     Bổ sung AdaBoost NumPy, cascade, dữ liệu nền, mô hình v3, ứng dụng webcam và so sánh OpenCV, có hỗ trợ
     của Claude (commit \texttt{9f39e12}). \\
 
-    9 & \canbosung{ngày} & \svAten &
-    \canbosung{việc đã làm, ví dụ kiểm tra lại số liệu, thử demo, chỉnh sửa báo cáo} \\
+    9 & 25/12/2026 & \svBten &
+    Hoàn thiện báo cáo và mã đánh giá trên ảnh thực, có hỗ trợ của Claude (commit \texttt{8cc6d5d}); sửa
+    \texttt{requirements.txt} để cài được trên Windows (\texttt{4e3d9d6}); bỏ các tệp cũ, đưa dữ liệu lên GitHub để
+    chạy lại được (\texttt{8c1b4f0}, \texttt{9563a02}). \\
+
+    7--9 & \canbosung{ngày} & \svAten &
+    Kiểm tra lại số liệu và kết quả thực nghiệm. \\
 \end{longtable}}
 
 
