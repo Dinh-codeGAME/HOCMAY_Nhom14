@@ -103,18 +103,17 @@ Các mô hình được đóng gói thành `Pipeline` độc lập (với `Stand
 
 ---
 
-## 6. Bộ Phát hiện Tự động và Ứng dụng Demo Streamlit
+## 6. Bộ Phát hiện Tự động và Ứng dụng Demo
 
 ### 6.1. Bộ phát hiện trên ảnh đầy đủ ([face_detector.py](face_detector.py))
 - **Tiền xử lý ảnh:** Hỗ trợ JPG/PNG, tự động hiệu chỉnh xoay EXIF (`ImageOps.exif_transpose`), chuyển sang ảnh mức xám và giới hạn cạnh lớn nhất ở `800` px (`max_image_dim=800`) khi xử lý để kiểm soát bộ nhớ.
 - **Quét đa tỷ lệ:** Sử dụng *Image Pyramid* (mặc định `scale_factor=1.25` trong class, tùy chỉnh từ `1.1–1.4` trên giao diện) với cửa sổ trượt $24 \times 24$ (bước trượt `stride=6` px), trích xuất đặc trưng và suy luận theo từng batch $512$ cửa sổ.
 - **Lọc khung và quy đổi tọa độ:** Triệt tiêu khung trùng lặp bằng hàm NMS thuần NumPy (`iou_threshold=0.3`), hỗ trợ điểm số âm/dương và quy đổi tọa độ $(x, y, w, h)$ chính xác về kích thước ảnh gốc.
-- **Kiểm chứng thực tế (`test_demo_end_to_end.py`):** Trên ảnh mặt LFW (`Aaron_Eckhart_0001.jpg`, $250 \times 250$), bộ phát hiện AdaBoost quét $1.158$ cửa sổ trong $0{,}205\text{ s}$ và định vị khung chính tại $(x=77, y=77, w=103, h=103)$ với $\text{score}=+0{,}5808$; trên ảnh nền Caltech `image_0003.jpg` ($144 \times 144$), quét $239$ cửa sổ và trả về $0$ khung giả.
+- **Kiểm chứng thực tế (tuần 6):** Trên ảnh mặt LFW (`Aaron_Eckhart_0001.jpg`, $250 \times 250$), bộ phát hiện AdaBoost quét $1.158$ cửa sổ trong $0{,}205\text{ s}$ và định vị khung chính tại $(x=77, y=77, w=103, h=103)$ với $\text{score}=+0{,}5808$; trên ảnh nền Caltech `image_0003.jpg` ($144 \times 144$), quét $239$ cửa sổ và trả về $0$ khung giả.
 
-### 6.2. Giao diện Streamlit ([app_demo.py](app_demo.py))
-Cung cấp 2 chế độ làm việc độc lập:
-1. **Phát hiện khuôn mặt trong ảnh (mặc định):** Tải ảnh hoặc chọn ảnh mẫu dự án, tùy chỉnh tham số quét/NMS/ngưỡng thử nghiệm demo, vẽ khung bao và cho phép tải ảnh kết quả, kèm công cụ xem lại đúng ảnh con $24 \times 24$ và 258 đặc trưng Haar của từng khung phát hiện.
-2. **Minh họa phân loại ảnh con (24×24):** Chọn mẫu từ $2.511$ ảnh train, thực hiện trích xuất đặc trưng trực tiếp, đối chiếu nhãn dự đoán và so sánh đồng thời 6 mô hình cùng `DummyClassifier`.
+### 6.2. Ứng dụng demo
+- **Bản hiện tại ([demo_webcam.py](demo_webcam.py)):** phát hiện khuôn mặt từ webcam hoặc ảnh có sẵn bằng mô hình v3, có thể so sánh với Haar Cascade của OpenCV. Trên Windows, mở bằng `CHAY_DEMO.bat`.
+- **Bản tuần 6 (Streamlit):** đã được thay bằng ứng dụng trên; mã nguồn cũ còn trong lịch sử Git (commit `ac17145`).
 
 ---
 
@@ -122,18 +121,18 @@ Cung cấp 2 chế độ làm việc độc lập:
 
 ### Cấu trúc tệp chính
 - **Nghiên cứu & Báo cáo Tuần 6:** [02_Week6_Training_FaceDetection.ipynb](02_Week6_Training_FaceDetection.ipynb), [README_WEEK6.md](README_WEEK6.md), [requirements-week6.txt](requirements-week6.txt), `reports/tables/*`, `reports/figures/*`.
-- **Ứng dụng Demo & Suy luận:** [app_demo.py](app_demo.py), [face_detector.py](face_detector.py), [haar_extractor.py](haar_extractor.py), [train_export_demo.py](train_export_demo.py), [test_demo_end_to_end.py](test_demo_end_to_end.py), [README_DEMO.md](README_DEMO.md), [requirements-demo.txt](requirements-demo.txt), `models/demo/*.joblib`, [demo_metadata.json](models/demo/demo_metadata.json).
+- **Ứng dụng Demo & Suy luận:** [demo_webcam.py](demo_webcam.py), [CHAY_DEMO.bat](CHAY_DEMO.bat), [bo_phat_hien.py](bo_phat_hien.py), [face_detector.py](face_detector.py) (bộ phát hiện tuần 6), [haar_extractor.py](haar_extractor.py), `models/demo/adaboost_v*.npz`.
 - **Gói bàn giao độc lập:**
   - `week6_review_bundle.zip` ($36$ tệp, $11{,}60\text{ MB}$): Gói toàn bộ kết quả đánh giá và mã nguồn Tuần 6.
   - `week6_demo_bundle.zip` ($20$ tệp, $8{,}41\text{ MB}$): Gói chạy ứng dụng Demo độc lập.
 
 ### Lệnh khởi chạy ứng dụng Demo
 ```bash
-# Kiểm tra toàn diện đầu cuối
-python test_demo_end_to_end.py
+# Kiểm tra kết quả có khớp báo cáo
+python chay_lai.py
 
-# Mở giao diện Demo Streamlit
-python -m streamlit run app_demo.py
+# Mở ứng dụng demo
+python demo_webcam.py
 ```
 
 ---

@@ -69,8 +69,6 @@ python train_v3.py
 python chon_nguong_v3.py
 ```
 
-Demo Streamlit phân loại ảnh con (tuần 6): `python train_export_demo.py` rồi `python -m streamlit run app_demo.py`.
-
 ## 5. Báo cáo
 
 `bao_cao/main_v3.tex`, biên dịch bằng XeLaTeX hai lần (trên Overleaf: Menu > Compiler > XeLaTeX).
