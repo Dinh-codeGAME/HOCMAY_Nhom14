@@ -20,8 +20,13 @@ python -m pip install -r requirements.txt
 
 ## 2. Dữ liệu
 
-`data/processed/` và `data/raw/` không nằm trên GitHub vì dung lượng và quyền sử dụng ảnh LFW. Nhóm gửi kèm tệp
-`du_lieu_nhom14.zip`; giải nén vào thư mục gốc dự án, giữ nguyên cấu trúc:
+Dữ liệu nằm trong tệp `du_lieu_nhom14.zip` (khoảng 65 MB) ở thư mục gốc. Mở Terminal tại thư mục dự án và giải nén:
+
+```bash
+tar -xf du_lieu_nhom14.zip
+```
+
+Giải nén xong sẽ có hai thư mục `data/processed/` và `data/raw/`:
 
 | Đường dẫn | Nội dung |
 |---|---|
