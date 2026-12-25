@@ -20,6 +20,7 @@ class BoPhatHien:
         self.o, self.thr, self.pol, self.alpha = z["o"], z["thr"], z["pol"], z["alpha"]
         self.chuan_hoa, self.moc, self.nguong_moc = bool(z["chuan_hoa"]), z["moc"], z["nguong_moc"]
         self.nguong, self.lang_gieng = float(z["nguong"]), int(z["lang_gieng"])
+        self.so_lan_stump = 0      # đếm số lần tính stump, để đo lợi ích của việc loại sớm
 
     def quet(self, gray, mat_nho_nhat=80, he_so=1.1, buoc=2, nguong=None):
         """Trả về hộp (x, y, cạnh), điểm của các cửa sổ dương, và tổng số cửa sổ đã quét."""
@@ -49,6 +50,7 @@ class BoPhatHien:
                 sd = np.ones(len(goc))
             diem, con = np.zeros(len(goc)), np.arange(len(goc))
             for t in range(len(self.thr)):
+                self.so_lan_stump += len(goc)
                 v = 0.0
                 for x, y, w, h, k in self.o[t]:
                     if k:

@@ -1,6 +1,7 @@
 """Chọn ngưỡng và số láng giềng cho v3 trên validation LFW gồm cả bản nghiêng +-15 độ và bản tối.
 Test (cùng cách làm khó) và ảnh nền đánh giá chỉ dùng để báo cáo."""
 from pathlib import Path
+import shutil
 import numpy as np
 import pandas as pd
 from PIL import Image
@@ -13,6 +14,8 @@ mm = pd.read_csv("data/processed/mat_vuong_metadata.csv", encoding="utf-8-sig")
 es = mm.split.values[mv["chi_so_val_test"]]; full = mv["anh_day_du_val_test"]
 src = pd.read_csv("data/metadata/caltech_nen_bosung.csv", encoding="utf-8-sig")
 nen = [np.asarray(Image.open(p).convert("L")) for p in src[src.vai_tro == "danh_gia"].source_path]
+if Path("models/demo/adaboost_v3_chuan.npz").exists():     # vừa chạy lại train_v3.py
+    shutil.copy("models/demo/adaboost_v3_chuan.npz", "models/demo/adaboost_v3.npz")
 
 
 def bien(a):

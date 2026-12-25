@@ -1,7 +1,7 @@
 """Cắt ảnh mặt VUÔNG 24x24 từ LFW gốc (250x250), không lấy người thuộc val/test vào train.
 
 Chạy: python tao_mat_vuong.py <thư mục chứa data/raw/faces> [thư mục xuất]
-Ví dụ: python tao_mat_vuong.py C:/Users/mrddd/Documents/FaceDetection_Week4
+Ví dụ: python tao_mat_vuong.py .
 """
 import sys
 from pathlib import Path

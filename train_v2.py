@@ -137,4 +137,6 @@ for name, norm in [("5. Như 4, đào lại nền khó", False), ("6. Như 5 + c
     m, neg = mine(vuong_them, nen_nn, norm)
     res.append(evaluate(name, m, norm, len(vuong_them), len(neg)))
     joblib.dump(dict(model=m, chuan_hoa=norm, nguong=res[-1]["nguong"]), f"models/demo/adaboost_v2_{name[0]}.joblib")
+    if name[0] == "5":      # cấu hình được chọn, train_v3.py đọc tệp này
+        joblib.dump(dict(model=m, chuan_hoa=norm, nguong=res[-1]["nguong"]), "models/demo/adaboost_v2.joblib")
 pd.DataFrame(res).to_csv(OUT / "train_v2.csv", index=False, encoding="utf-8-sig")

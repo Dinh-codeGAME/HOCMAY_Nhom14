@@ -34,7 +34,7 @@
 \newcommand{\lophocphan}{CNTT K22H}
 \newcommand{\hocky}{Học kỳ 1, năm học 2026--2027}
 \newcommand{\tendetai}{ỨNG DỤNG HỌC MÁY PHÁT HIỆN KHUÔN MẶT NGƯỜI TRONG ẢNH}
-\newcommand{\tenbaitoan}{dự đoán kết quả học tập} % dùng trong tên Chương 1 và 2
+\newcommand{\tenbaitoan}{phát hiện khuôn mặt} % dùng trong tên Chương 1 và 2
 \newcommand{\giangvien}{Nguyễn Tuấn Anh}  % thêm học hàm/ học vị nếu cần
 \newcommand{\nhom}{Nhóm 14}
 \newcommand{\svBten}{Trương Công Định}
@@ -42,7 +42,7 @@
 \newcommand{\svAten}{Vũ Anh Đào}
 \newcommand{\svAma}{DTC235200171}
 \newcommand{\diadiem}{Thái Nguyên}
-\newcommand{\thoigian}{tháng 10 năm 2026}
+\newcommand{\thoigian}{tháng 12 năm 2026}
 
 % ---------------- Trang giấy & phông chữ ----------------
 \usepackage[a4paper,left=3cm,right=2cm,top=2.5cm,bottom=2.5cm,
@@ -55,6 +55,7 @@
 \setstretch{1.3}
 \setlength{\parindent}{1cm}
 \setlength{\parskip}{6pt}
+\emergencystretch=4em % tránh chữ mã nguồn dài tràn lề
 \usepackage{indentfirst}
 
 % ---------------- Gói hỗ trợ ----------------
@@ -75,6 +76,7 @@
 \usepackage[nottoc]{tocbibind}   % đưa danh mục hình, bảng, TLTK vào mục lục
 \usepackage{enumitem}
 \setlist{nosep,leftmargin=1.6cm}
+\usepackage{longtable}
 \usepackage{listings}
 \usepackage{needspace}
 \usepackage{cite}                % gộp trích dẫn: [4-6], [2, 4-6]
@@ -192,6 +194,8 @@
     \node[text width=0.8*#1,align=center,font=\itshape\color{guide}]
       at ($(0,0)!0.5!(#1,#2)$) {#3};
   \end{tikzpicture}}
+% Chỗ nhóm phải tự điền (in chữ đỏ để không quên; xóa khi điền xong)
+\newcommand{\canbosung}[1]{{\color{red}\itshape [Cần điền: #1]}}
 % Dòng chấm để viết tay
 \newcommand{\dongcham}[1]{\par\noindent\foreach \i in {1,...,#1}{\makebox[\linewidth]{\dotfill}\\[4pt]}}
 
@@ -281,7 +285,20 @@ mã nguồn của nhóm và có thể chạy lại được. Mọi tài liệu, 
 tham khảo đều được trích dẫn đầy đủ trong danh mục tài liệu tham khảo.
 
 \textbf{Khai báo sử dụng công cụ AI tạo sinh.}
-{Nhóm có sử dụng các công cụ AI tạo sinh ChatGPT và Gemini trong quá trình thực hiện đề tài nhằm hỗ trợ tìm hiểu kiến thức, nghiên cứu và tham khảo tài liệu liên quan. Bên cạnh đó, nhóm sử dụng công cụ Antigravity để hỗ trợ viết, chỉnh sửa và hoàn thiện mã nguồn. Các nội dung, mã nguồn và kết quả do công cụ hỗ trợ tạo ra đều được nhóm xem xét, kiểm tra và điều chỉnh trong quá trình thực hiện.}
+Nhóm có sử dụng công cụ AI tạo sinh trong quá trình thực hiện đề tài, với phạm vi
+như sau:
+\begin{itemize}
+  \item \textbf{ChatGPT, Gemini:} hỗ trợ tìm hiểu kiến thức và tham khảo tài liệu.
+  \item \textbf{Antigravity:} hỗ trợ viết, chỉnh sửa và hoàn thiện mã nguồn.
+  \item \textbf{Claude, Claude Code (Anthropic), giai đoạn hoàn thiện tháng 12/2026:}
+  hỗ trợ viết mã AdaBoost bằng NumPy, bộ phân loại tầng, bộ phát hiện đa tỷ lệ, các
+  kịch bản huấn luyện v2 và v3, ứng dụng webcam, các kịch bản đánh giá; hỗ trợ chạy
+  thực nghiệm, lọc ảnh nền bổ sung; soạn thảo và chỉnh sửa các phần tương ứng của
+  báo cáo (Mục~\ref{sec:lythuyet}, \ref{sec:quytrinh_phathien},
+  \ref{sec:eda24} và từ Mục~\ref{sec:hog} đến hết Chương~\ref{chap:thucnghiem}).
+\end{itemize}
+Các số liệu trong báo cáo lấy từ kết quả chạy mã, không do công cụ AI tự sinh ra.
+Nhóm chịu trách nhiệm kiểm tra, hiểu và giải thích toàn bộ mã nguồn, nội dung đã nộp.
 
 Nếu phát hiện có bất kỳ sự gian lận nào, chúng em xin hoàn toàn chịu trách
 nhiệm trước giảng viên và nhà trường.
@@ -329,13 +346,14 @@ Chúng em xin chân thành cảm ơn!}
   \hline
   \rowcolor{black!8}\textbf{STT} & \textbf{Họ và tên} & \textbf{Nhiệm vụ phụ trách} & \textbf{Mức độ hoàn thành} \\ \hline
   1 & \svAten\newline \svAma &
-    -- Khảo sát, tiền xử lý dữ liệu (Chương 3)\newline
-    -- Xây dựng mô hình \dots\ (Chương 2)\newline
-    -- Viết báo cáo các mục \dots & 100\% \\ \hline
+    -- Thu thập, khảo sát, duyệt và tiền xử lý dữ liệu (Mục 3.1--3.3)\newline
+    -- Rà soát kết quả dự đoán, hỗ trợ phân tích lỗi (Mục 3.6)\newline
+    -- \canbosung{phần việc tuần 7--9 và các mục báo cáo đã viết} & \canbosung{\%} \\ \hline
   2 & \svBten\newline \svBma &
-    -- Phân tích tương quan đặc trưng (Chương 3)\newline
-    -- Tối ưu siêu tham số (Chương 3)\newline
-    -- Xây dựng chương trình demo & 100\% \\ \hline
+    -- Phát biểu bài toán, phương pháp đánh giá (Chương 2)\newline
+    -- Huấn luyện, tối ưu các mô hình (Mục 3.5--3.9)\newline
+    -- Xây dựng chương trình demo\newline
+    -- \canbosung{phần việc tuần 7--9 và các mục báo cáo đã viết} & \canbosung{\%} \\ \hline
 \end{tabularx}
 \end{center}
 
@@ -354,19 +372,22 @@ Chúng em xin chân thành cảm ơn!}
   1 & AdaBoost & Adaptive Boosting -- Thuật toán tăng cường thích nghi \\ \hline
   2 & AI & Artificial Intelligence -- Trí tuệ nhân tạo \\ \hline
   3 & AUC & Area Under the Curve -- Diện tích dưới đường cong \\ \hline
-  4 & CV & Computer Vision -- Thị giác máy tính \\ \hline
+  4 & CV & Cross-Validation -- Kiểm định chéo \\ \hline
   5 & DR & Detection Rate -- Tỷ lệ phát hiện \\ \hline
-  6 & FN & False Negative -- Âm tính giả \\ \hline
-  7 & FP & False Positive -- Dương tính giả \\ \hline
-  8 & FPR & False Positive Rate -- Tỷ lệ dương tính giả \\ \hline
-  9 & LFW & Labeled Faces in the Wild -- Bộ dữ liệu khuôn mặt trong môi trường tự nhiên \\ \hline
-  10 & ML & Machine Learning -- Học máy \\ \hline
-  11 & ROC & Receiver Operating Characteristic -- Đường đặc tính hoạt động của bộ phân loại \\ \hline
-  12 & ROC-AUC & Area Under the ROC Curve -- Diện tích dưới đường cong ROC \\ \hline
-  13 & SVM & Support Vector Machine -- Máy vectơ hỗ trợ \\ \hline
-  14 & TN & True Negative -- Âm tính thật \\ \hline
-  15 & TP & True Positive -- Dương tính thật \\ \hline
-  16 & VJ & Viola--Jones -- Phương pháp phát hiện khuôn mặt Viola--Jones \\ \hline
+  6 & EDA & Exploratory Data Analysis -- Khảo sát dữ liệu \\ \hline
+  7 & FN & False Negative -- Âm tính giả \\ \hline
+  8 & FP & False Positive -- Dương tính giả \\ \hline
+  9 & FPR & False Positive Rate -- Tỷ lệ dương tính giả \\ \hline
+  10 & HOG & Histogram of Oriented Gradients -- Biểu đồ hướng gradient \\ \hline
+  11 & IoU & Intersection over Union -- Tỷ số phần giao trên phần hợp \\ \hline
+  12 & k-NN & k-Nearest Neighbors -- k láng giềng gần nhất \\ \hline
+  13 & LFW & Labeled Faces in the Wild -- Bộ dữ liệu khuôn mặt trong môi trường tự nhiên \\ \hline
+  14 & OOF & Out-of-Fold -- Dự đoán trên phần kiểm định của kiểm định chéo \\ \hline
+  15 & RBF & Radial Basis Function -- Hàm nhân cơ sở xuyên tâm \\ \hline
+  16 & ROC & Receiver Operating Characteristic -- Đường đặc tính hoạt động của bộ phân loại \\ \hline
+  17 & SVM & Support Vector Machine -- Máy vectơ hỗ trợ \\ \hline
+  18 & TN & True Negative -- Âm tính thật \\ \hline
+  19 & TP & True Positive -- Dương tính thật \\ \hline
 \end{tabularx}
 \end{center}
 
@@ -401,7 +422,7 @@ Nghiên cứu và xây dựng hệ thống phát hiện khuôn mặt người tr
 
 Nghiên cứu nguyên lý Boosting, AdaBoost, đặc trưng Haar-like, ảnh tích phân và bộ phân loại tầng Viola–Jones.
 
-Xây dựng bộ dữ liệu dự kiến khoảng 3.000–4.000 ảnh gồm hai lớp khuôn mặt và không phải khuôn mặt, được chuyển về ảnh xám kích thước 24×24 pixel.
+Xây dựng bộ dữ liệu cỡ vài nghìn ảnh con gồm hai lớp khuôn mặt và không phải khuôn mặt, được chuyển về ảnh xám kích thước 24×24 pixel.
 
 Thực hiện khảo sát, tiền xử lý dữ liệu, trích xuất đặc trưng Haar-like và phân tích mối quan hệ giữa đặc trưng với nhãn.
 
@@ -418,11 +439,11 @@ Nhóm tiến hành nghiên cứu tài liệu; thu thập và tiền xử lý d�
 \section*{3. Đối tượng và phạm vi nghiên cứu}
 {3.1. Đối tượng nghiên cứu
 
-Đối tượng nghiên cứu là bài toán phát hiện khuôn mặt người trong ảnh số, tập dữ liệu ảnh khuôn mặt(face) và không phải khuôn mặt(non-face), các đặc trưng Haar-like, thuật toán AdaBoost và phương pháp phân loại tầng Viola–Jones.
+Đối tượng nghiên cứu là bài toán phát hiện khuôn mặt người trong ảnh số, tập dữ liệu ảnh khuôn mặt (face) và không phải khuôn mặt (non-face), các đặc trưng Haar-like, thuật toán AdaBoost và phương pháp phân loại tầng Viola–Jones.
 
 3.2. Phạm vi nghiên cứu
 
-Về dữ liệu: Sử dụng ảnh khuôn mặt từ LFW hoặc nguồn phù hợp và ảnh không chứa khuôn mặt được thu thập từ ảnh nền. Các mẫu được xử lý thành ảnh xám kích thước 24×24 pixel.
+Về dữ liệu: Sử dụng ảnh khuôn mặt từ LFW và ảnh không chứa khuôn mặt từ Caltech-101. Các mẫu được xử lý thành ảnh xám kích thước 24×24 pixel.
 
 Về nội dung: Tập trung nghiên cứu, cài đặt và đánh giá AdaBoost kết hợp Haar-like và bộ phân loại tầng để phát hiện khuôn mặt. Không đi sâu vào nhận dạng danh tính, tuổi tác hoặc biểu cảm.
 
@@ -443,7 +464,7 @@ Bước 4. Xây dựng mô hình: Cài đặt AdaBoost bằng NumPy, đối chi�
 
 Bước 5. Đánh giá và ứng dụng: Khảo sát các tham số mô hình, đánh giá bằng Detection Rate, False Positive Rate, ROC-AUC và thời gian xử lý. Áp dụng cửa sổ trượt đa tỷ lệ để phát hiện khuôn mặt trên ảnh thực tế, sau đó so sánh với Haar Cascade của OpenCV.
 
-Công cụ sử dụng: Python, Anaconda, Jupyter Notebook, NumPy, Pandas, Scikit-learn, OpenCV, Matplotlib, Seaborn và LaTeX (Overleaf) để lập trình, phân tích dữ liệu, trực quan hóa và trình bày báo cáo.\dots).}
+Công cụ sử dụng: Python, Anaconda, Jupyter Notebook, NumPy, Pandas, Scikit-learn, scikit-image, OpenCV, Matplotlib, Seaborn và LaTeX (Overleaf) để lập trình, phân tích dữ liệu, trực quan hóa và trình bày báo cáo.}
 
 \section*{5. Bố cục báo cáo}
 Ngoài phần Mở đầu, Kết luận, Tài liệu tham khảo và Phụ lục, báo cáo gồm
@@ -456,14 +477,14 @@ Ngoài phần Mở đầu, Kết luận, Tài liệu tham khảo và Phụ lục
         luyện và phương pháp đánh giá.
   \item \textbf{Chương 3. Thực nghiệm và đánh giá:} dữ liệu thực nghiệm (mô
         tả, khảo sát, tiền xử lý), kết quả huấn luyện, phân tích, tối ưu và
-        cải tiến, lựa chọn mô hình cuối cùng.
+        cải tiến, phát hiện trên ảnh đầy đủ, so sánh với OpenCV và lựa chọn
+        mô hình cuối cùng.
 \end{itemize}
 
 % =====================================================================
 %  CHƯƠNG 1
 % =====================================================================
-\chapter{Tổng quan về học máy và bài toán HỌC MÁY PHÁT HIỆN KHUÔN MẶT
-NGƯỜI TRONG ẢNH}
+\chapter{Tổng quan về học máy và bài toán phát hiện khuôn mặt người trong ảnh}
 \label{chap:tongquan}
 
 \section{Giới thiệu bài toán }
@@ -526,38 +547,137 @@ Deng và cộng sự (2020) \cite{deng2020} đề xuất RetinaFace, ứng dụn
 Từ các nghiên cứu trên, nhóm lựa chọn AdaBoost và Viola–Jones làm phương pháp nghiên cứu chính. Đề tài tập trung tự cài đặt AdaBoost bằng NumPy, trích xuất đặc trưng Haar-like, xây dựng bộ phân loại tầng đơn giản và so sánh với Haar Cascade của OpenCV nhằm đánh giá hiệu quả phát hiện và thời gian xử lý.}
 
 \section{Cơ sở lý thuyết các thuật toán sử dụng}
+\label{sec:lythuyet}
 \subsection{Đặc trưng Haar-like và ảnh tích phân}
-Đặc trưng Haar-like là hiệu giữa tổng cường độ điểm ảnh của các vùng chữ nhật
-kề nhau \cite{violajones2001}, phản ánh các cấu trúc như vùng mắt tối hơn vùng
-má. Ảnh tích phân được định nghĩa bởi
+Đặc trưng Haar-like là hiệu giữa tổng cường độ điểm ảnh của các vùng chữ nhật kề
+nhau \cite{violajones2001}. Nó phản ánh các cấu trúc sáng--tối ổn định của khuôn mặt,
+chẳng hạn vùng mắt tối hơn vùng má và trán. Đề tài dùng năm loại mẫu: hai ô theo chiều
+ngang hoặc dọc, ba ô theo chiều ngang hoặc dọc, và bốn ô chéo.
+
+Tính trực tiếp tổng của một vùng $w\times h$ cần $w\,h$ phép cộng. Ảnh tích phân cho
+phép tính tổng này bằng số phép toán không đổi. Ảnh tích phân tại $(x,y)$ là tổng mọi
+điểm ảnh nằm phía trên và bên trái:
 \begin{equation}
   ii(x,y)=\sum_{x'\le x,\;y'\le y} i(x',y').
+  \label{eq:tichphan}
 \end{equation}
-Nhờ đó, tổng của một hình chữ nhật bất kỳ chỉ cần bốn lần truy cập:
-$S=ii(D)-ii(B)-ii(C)+ii(A)$, với $A,B,C,D$ lần lượt là các góc trên trái,
-trên phải, dưới trái, dưới phải (lấy biên ngoài của vùng).
+Tổng của một hình chữ nhật bất kỳ chỉ cần bốn lần truy cập:
+\begin{equation}
+  S=ii(D)-ii(B)-ii(C)+ii(A),
+\end{equation}
+với $A,B,C,D$ lần lượt là các góc trên trái, trên phải, dưới trái, dưới phải (lấy biên
+ngoài của vùng). Phần $A$ bị trừ hai lần khi trừ $B$ và $C$ nên phải cộng lại một lần.
+Ảnh tích phân được tính một lần cho cả ảnh, sau đó dùng chung cho mọi cửa sổ và mọi
+kích thước đặc trưng.
 
 \subsection{Boosting và AdaBoost}
-Boosting kết hợp tuần tự nhiều bộ phân loại yếu, mỗi bộ tập trung hơn vào các
-mẫu mà những bộ trước phân loại sai \cite{freund1997}. Đề tài dùng Decision Stump
-$h(\mathbf{x})=p\cdot\mathrm{sign}(x_j-\theta)$ với $p\in\{-1,+1\}$.
-Với nhãn $y_i\in\{-1,+1\}$ và $w_i^{(1)}=1/N$, tại vòng $t$:
+\label{subsec:lythuyet_ada}
+Boosting kết hợp tuần tự nhiều bộ phân loại yếu, tức những bộ chỉ cần tốt hơn đoán
+ngẫu nhiên, thành một bộ phân loại mạnh. Mỗi bộ sau tập trung hơn vào các mẫu mà những
+bộ trước phân loại sai \cite{freund1997}. Bộ phân loại yếu trong đề tài là Decision
+Stump, chỉ so sánh một đặc trưng với một ngưỡng:
+\begin{equation}
+  h(\mathbf{x})=p\cdot\mathrm{sign}(x_j-\theta),\qquad p\in\{-1,+1\}.
+\end{equation}
+
+Với nhãn $y_i\in\{-1,+1\}$ và trọng số ban đầu $w_i^{(1)}=1/N$, tại mỗi vòng
+$t=1,\dots,T$, thuật toán chọn stump $h_t$ có sai số có trọng số nhỏ nhất rồi cập nhật:
 \begin{align}
-  \varepsilon_t &= \sum_{i=1}^{N} w_i^{(t)}\,[h_t(\mathbf{x}_i)\ne y_i],\\
-  \alpha_t &= \tfrac{\eta}{2}\ln\frac{1-\varepsilon_t}{\varepsilon_t},\\
-  w_i^{(t+1)} &= \frac{w_i^{(t)}\exp\!\big(-\alpha_t y_i h_t(\mathbf{x}_i)\big)}{Z_t},
+  \varepsilon_t &= \sum_{i=1}^{N} w_i^{(t)}\,[h_t(\mathbf{x}_i)\ne y_i],
+  \label{eq:eps}\\
+  \alpha_t &= \frac{\eta}{2}\ln\frac{1-\varepsilon_t}{\varepsilon_t},
+  \label{eq:alpha}\\
+  w_i^{(t+1)} &= \frac{w_i^{(t)}\exp\!\big(-\alpha_t\, y_i\, h_t(\mathbf{x}_i)\big)}{Z_t},
+  \label{eq:capnhat}
 \end{align}
-trong đó $\eta$ là learning rate và $Z_t$ là hệ số chuẩn hóa. Bộ phân loại mạnh:
-$H(\mathbf{x})=\mathrm{sign}\big(\sum_{t=1}^{T}\alpha_t h_t(\mathbf{x})\big)$.
-Khi $\eta=1$, thuật toán tương ứng với việc tối thiểu hóa dần hàm mất mát mũ
-$L=\sum_i \exp\!\big(-y_i F(\mathbf{x}_i)\big)$, với $F=\sum_t\alpha_t h_t$.
+trong đó $\eta$ là learning rate và $Z_t$ là hệ số chuẩn hóa để tổng trọng số bằng 1.
+Mẫu bị phân loại sai có $y_i h_t(\mathbf{x}_i)=-1$ nên trọng số được nhân với
+$e^{\alpha_t}>1$; mẫu đúng được nhân với $e^{-\alpha_t}<1$. Stump càng chính xác thì
+$\alpha_t$ càng lớn; nếu $\varepsilon_t=0{,}5$ thì $\alpha_t=0$ và stump không đóng góp gì.
+Bộ phân loại mạnh là
+\begin{equation}
+  H(\mathbf{x})=\mathrm{sign}\big(F(\mathbf{x})\big),\qquad
+  F(\mathbf{x})=\sum_{t=1}^{T}\alpha_t h_t(\mathbf{x}).
+\end{equation}
+
+\paragraph{Liên hệ với hàm mất mát mũ.}
+AdaBoost có thể được xem là quá trình cộng dần các bộ phân loại yếu để giảm hàm mất mát
+mũ \cite{friedman2000}:
+\begin{equation}
+  L=\sum_{i=1}^{N}\exp\!\big(-y_iF(\mathbf{x}_i)\big).
+  \label{eq:matmatmu}
+\end{equation}
+Ở vòng $t$, khi giữ nguyên các vòng trước, phần mất mát phụ thuộc $\alpha$ tỷ lệ với
+$(1-\varepsilon_t)\,e^{-\alpha}+\varepsilon_t\,e^{\alpha}$. Cho đạo hàm theo $\alpha$ bằng
+0 ta được
+\begin{equation}
+  -(1-\varepsilon_t)e^{-\alpha}+\varepsilon_t e^{\alpha}=0
+  \;\Rightarrow\;
+  \alpha=\tfrac12\ln\frac{1-\varepsilon_t}{\varepsilon_t},
+\end{equation}
+đúng bằng công thức~\eqref{eq:alpha} khi $\eta=1$. Với $\eta<1$, mỗi vòng chỉ đi một phần
+của bước tối ưu nên cần nhiều vòng hơn. Vì mất mát tăng theo hàm mũ khi mẫu bị phân loại
+sai với điểm lớn, AdaBoost nhạy với nhãn sai và mẫu ngoại lai.
+
+\paragraph{Khác biệt với Scikit-learn.}
+\texttt{AdaBoostClassifier} dùng thuật toán SAMME \cite{hastie2009}, với hệ số
+$\eta\ln\frac{1-\varepsilon}{\varepsilon}$ cho hai lớp và chỉ tăng trọng số mẫu sai. Sau
+khi chuẩn hóa, trọng số mẫu giống công thức~\eqref{eq:capnhat}, và hệ số gấp đôi không
+làm đổi dấu của $F$. Khác biệt thật sự nằm ở cách chọn stump: bản NumPy chọn theo sai số
+có trọng số, còn cây của Scikit-learn chọn theo độ giảm Gini.
 
 \subsection{Bộ phân loại tầng Viola--Jones}
-Cascade nối tiếp nhiều bộ phân loại có độ phức tạp tăng dần. Cửa sổ bị một tầng
-loại sẽ không được xét tiếp, nên phần lớn vùng nền chỉ tốn ít phép tính. Ngưỡng
-mỗi tầng được hạ thấp để giữ tỷ lệ phát hiện cao. Nếu các tầng có tỷ lệ phát
-hiện $d_k$ và tỷ lệ dương tính giả $f_k$ (tính trên mẫu đến được tầng đó) thì
-toàn hệ thống có $D=\prod_k d_k$ và $F=\prod_k f_k$.
+\label{subsec:lythuyet_cascade}
+Khi quét một ảnh, đại đa số cửa sổ là nền. Bộ phân loại tầng tận dụng điều này bằng cách
+nối tiếp nhiều bộ phân loại có độ phức tạp tăng dần. Cửa sổ bị một tầng loại sẽ không
+được xét tiếp, nên phần lớn vùng nền chỉ tốn ít phép tính. Cửa sổ chỉ được nhận là khuôn
+mặt khi qua được mọi tầng. Vì một khuôn mặt bị loại ở bất kỳ tầng nào sẽ mất hẳn, ngưỡng
+mỗi tầng được hạ thấp để giữ gần như toàn bộ khuôn mặt.
+
+Nếu tầng $k$ có tỷ lệ phát hiện $d_k$ và tỷ lệ dương tính giả $f_k$, tính trên các mẫu đi
+tới tầng đó, thì toàn hệ thống có
+\begin{equation}
+  D=\prod_{k}d_k,\qquad F=\prod_{k}f_k.
+  \label{eq:cascade}
+\end{equation}
+Ví dụ ba tầng cùng có $d_k=0{,}995$ và $f_k=0{,}4$ cho $D\approx0{,}985$ và $F=0{,}064$.
+
+\subsection{Cửa sổ trượt đa tỷ lệ và gộp khung}
+\label{subsec:lythuyet_quet}
+Bộ phân loại chỉ nhận cửa sổ $24\times24$. Để tìm khuôn mặt ở mọi vị trí và kích thước,
+ảnh được thu nhỏ dần theo một hệ số cố định, tạo thành kim tự tháp ảnh; ở mỗi mức, một
+cửa sổ $24\times24$ trượt qua toàn ảnh. Cửa sổ ở mức thu nhỏ $s$ tương ứng với vùng có
+cạnh $24/s$ trên ảnh gốc.
+
+Một khuôn mặt thường được nhiều cửa sổ gần nhau cùng nhận. Mức chồng lấn giữa hai khung
+được đo bằng
+\begin{equation}
+  \mathrm{IoU}(A,B)=\frac{|A\cap B|}{|A\cup B|}.
+  \label{eq:iou}
+\end{equation}
+Các khung có IoU lớn được gộp thành một khung trung bình. Nhóm có quá ít khung láng
+giềng bị bỏ, vì báo nhầm thường xuất hiện lẻ tẻ còn khuôn mặt thật tạo ra nhiều khung
+chồng nhau.
+
+\subsection{Các phương pháp đối chiếu}
+\label{subsec:lythuyet_doichieu}
+\begin{itemize}
+  \item \textbf{Decision Tree} chia dữ liệu bằng chuỗi phép so sánh ngưỡng, mỗi lần chọn
+  phép chia làm giảm nhiều nhất độ bất thuần Gini $G=1-\sum_c p_c^2$.
+  \item \textbf{Random Forest} \cite{breiman2001} huấn luyện độc lập nhiều cây trên các mẫu
+  bootstrap, mỗi nút chỉ xét một tập con đặc trưng, rồi lấy trung bình dự đoán để giảm
+  phương sai. AdaBoost ngược lại, học tuần tự và chủ yếu giảm độ lệch.
+  \item \textbf{Logistic Regression} ước lượng
+  $P(y=1\mid\mathbf{x})=1/(1+e^{-(\mathbf{w}^\top\mathbf{x}+b)})$ bằng cách tối thiểu hóa
+  log-loss có điều chuẩn.
+  \item \textbf{SVM} \cite{cortes1995} tìm siêu phẳng có lề lớn nhất, tối thiểu hóa
+  $\frac12\|\mathbf{w}\|^2+C\sum_i\xi_i$. Kernel RBF
+  $K(\mathbf{x},\mathbf{z})=e^{-\gamma\|\mathbf{x}-\mathbf{z}\|^2}$ cho ranh giới phi tuyến.
+  \item \textbf{k-NN} gán nhãn theo đa số của $k$ mẫu huấn luyện gần nhất.
+  \item \textbf{HOG} \cite{dalal2005} chia ảnh thành các ô nhỏ, thống kê biểu đồ hướng gradient
+  trong mỗi ô rồi chuẩn hóa theo khối. HOG mô tả hình dạng qua hướng cạnh, còn Haar-like mô tả
+  chênh lệch sáng--tối giữa các vùng. HOG thường được ghép với SVM tuyến tính.
+\end{itemize}
 
 \section{Các chỉ số đánh giá mô hình}
 Trong bài toán phân loại ảnh con, lớp dương được quy ước
@@ -588,6 +708,12 @@ còn FPR phản ánh tỷ lệ báo nhầm trong các ảnh nền thật.
 Hai chỉ số được đánh giá tại cùng một ngưỡng phân loại.
 Mục tiêu là đạt DR cao đồng thời duy trì FPR thấp.
 
+Precision và $F_1$ được dùng để so sánh các mô hình phân loại ảnh con và được định nghĩa ở
+Mục~\ref{sec:chiso}. Trên ảnh đầy đủ, một khuôn mặt được tính là phát hiện đúng khi có khung
+dự đoán đạt IoU (công thức~\eqref{eq:iou}) đủ lớn với vùng mặt chuẩn. Vì các bộ phát hiện
+quét số cửa sổ khác nhau, báo nhầm trên ảnh đầy đủ được đo bằng số khung thừa trung bình
+mỗi ảnh thay cho FPR.
+
 Đường ROC biểu diễn DR theo FPR khi thay đổi ngưỡng
 phân loại. ROC-AUC là diện tích dưới đường ROC,
 tóm tắt khả năng phân biệt hai lớp qua nhiều ngưỡng.
@@ -612,7 +738,7 @@ Trên cơ sở lý thuyết đã nghiên cứu, Chương 2 sẽ tập trung vào
 
 Đề tài ``Phát hiện khuôn mặt người trong ảnh'' hướng đến việc
 xác định sự xuất hiện và vị trí của khuôn mặt trong ảnh.
-Hệ thống dự kiến sử dụng bộ phân loại ảnh con kết hợp với
+Hệ thống sử dụng bộ phân loại ảnh con kết hợp với
 cửa sổ trượt đa tỷ lệ. Bài toán được phát biểu như sau:
 
 \begin{itemize}
@@ -632,10 +758,9 @@ cửa sổ trượt đa tỷ lệ. Bài toán được phát biểu như sau:
     \item \textbf{Đầu vào và đặc trưng:}
     Mỗi ảnh con được biểu diễn bằng ma trận cường độ xám
     kích thước $24 \times 24$, tương ứng 576 giá trị pixel.
-    Đầu vào dự kiến của mô hình AdaBoost là vector đặc trưng
-    Haar-like, được tính với sự hỗ trợ của Integral Image.
-    Số đặc trưng Haar phụ thuộc vào ngân hàng đặc trưng
-    được xây dựng.
+    Đầu vào của AdaBoost là vector đặc trưng Haar-like, tính bằng
+    ảnh tích phân. Mô hình ban đầu dùng 258 đặc trưng; mô hình cải tiến
+    dùng 2\,500 đặc trưng.
 
     \item \textbf{Đầu ra và quy ước nhãn:}
     Bộ phân loại dự đoán một nhãn cho mỗi ảnh con:
@@ -644,7 +769,7 @@ cửa sổ trượt đa tỷ lệ. Bài toán được phát biểu như sau:
     để quản lý, chia nhóm dữ liệu và kiểm soát rò rỉ dữ liệu.
 
     \item \textbf{Đầu ra ở mức ảnh đầy đủ:}
-    Hệ thống dự kiến phân loại các cửa sổ tại nhiều vị trí
+    Hệ thống phân loại các cửa sổ tại nhiều vị trí
     và tỷ lệ, sau đó gộp những dự đoán chồng lấn.
     Kết quả là danh sách hộp bao khuôn mặt; mỗi hộp gồm
     tọa độ góc trên bên trái, chiều rộng và chiều cao.
@@ -682,8 +807,8 @@ Phân biệt hai lớp
     \bottomrule
   \end{tabularx}
 \end{table}
-Các mức kỳ vọng trên là mục tiêu đề xuất, chưa phải
-kết quả thực nghiệm. DR, FPR và ROC-AUC được đặt cho
+Các mức mong muốn trên được đặt ra trước khi huấn luyện; việc đạt
+hay không được đối chiếu ở Chương~\ref{chap:thucnghiem}. DR, FPR và ROC-AUC được đặt cho
 bài toán phân loại ảnh con xám $24 \times 24$ pixel.
 
 Mục tiêu là đồng thời đạt DR $\geq 90\%$ và
@@ -691,7 +816,7 @@ FPR $\leq 5\%$ tại cùng một ngưỡng phân loại.
 Ngưỡng được chọn trên tập validation và cố định
 trước khi đánh giá trên tập test.
 
-Thời gian phát hiện trên ảnh đầy đủ dự kiến được
+Thời gian phát hiện trên ảnh đầy đủ được
 đối chiếu với Haar Cascade OpenCV trên cùng tập ảnh
 và cùng máy, đồng thời ghi rõ các bước được tính giờ.
 \section{Lựa chọn thuật toán và mô hình cơ sở}
@@ -727,13 +852,10 @@ ngưỡng trên một đặc trưng Haar-like.
 Cấu trúc này thuận tiện để khảo sát vai trò
 của từng đặc trưng trong quyết định phân loại.
 
-Nhóm dự kiến tự cài đặt AdaBoost bằng NumPy
+Nhóm tự cài đặt AdaBoost bằng NumPy
 và đối chiếu với \texttt{AdaBoostClassifier}.
-Đây là hai cách triển khai cùng một thuật toán.
-Khi đối chiếu cần làm rõ biến thể thuật toán,
-tiêu chí của bộ học cơ sở và các thiết lập liên quan.
-Các yếu tố cần khảo sát gồm số vòng Boosting,
-tốc độ học và ảnh hưởng của mẫu khó hoặc nhiễu.
+Các yếu tố được khảo sát gồm số vòng Boosting,
+learning rate và số đặc trưng (Mục~\ref{sec:ada_numpy}).
 
 \paragraph{Decision Tree.}
 
@@ -805,7 +927,7 @@ học hàm quyết định.
 k-NN dễ giải thích nhưng cần khảo sát ảnh hưởng
 của số láng giềng, cách tính khoảng cách,
 trọng số láng giềng và số chiều đặc trưng.
-Chi phí dự đoán sẽ được đo thực tế
+Chi phí dự đoán được đo thực tế
 trên bộ dữ liệu của nhóm.
 
 \paragraph{Nguyên tắc so sánh.}
@@ -824,20 +946,25 @@ của từng fold.
 Các mô hình cây sử dụng trực tiếp
 các đặc trưng Haar-like đã trích xuất.
 
-Các mô hình sẽ được so sánh bằng Accuracy,
+Các mô hình được so sánh bằng Accuracy,
 Precision, Recall/DR, F1-score, FPR, ROC-AUC
 và thời gian xử lý.
 Validation phục vụ lựa chọn cấu hình khi cần;
 test được giữ cho đánh giá cuối.
-Kết luận về chất lượng và tốc độ sẽ dựa
+Kết luận về chất lượng và tốc độ dựa
 trên kết quả thực nghiệm.
 
-\paragraph{Phạm vi triển khai.}
+\paragraph{HOG kết hợp SVM tuyến tính.}
 
-Giai đoạn này tập trung phân loại cửa sổ
-ảnh $24 \times 24$.
-Cascade, quét đa tỷ lệ và gộp khung phát hiện
-thuộc phần phát triển hệ thống tiếp theo.
+Ngoài sáu thuật toán trên cùng bộ đặc trưng Haar-like, nhóm đối chiếu thêm HOG kết
+hợp SVM tuyến tính \cite{dalal2005}. Mục đích là tách ảnh hưởng của loại đặc trưng
+khỏi ảnh hưởng của thuật toán học. HOG dùng 9 hướng, ô $4\times4$ pixel và khối
+$2\times2$ ô, cho 900 đặc trưng mỗi ảnh con.
+
+\paragraph{Từ phân loại ảnh con đến phát hiện.}
+
+Các mô hình trên phân loại cửa sổ $24\times24$. Cascade, quét đa tỷ lệ và gộp khung
+được trình bày ở Mục~\ref{sec:quytrinh_phathien}.
 
 Mô hình dự đoán lớp đa số bằng
 \texttt{DummyClassifier} được trình bày riêng
@@ -927,7 +1054,7 @@ Kết quả cho thấy cần đọc Recall và $F_1$ cùng với FPR
 và ROC-AUC khi đánh giá mô hình.
 
 Mô hình cơ sở được dùng làm mốc tham chiếu cho sáu thuật toán
-đã lựa chọn. Các thuật toán tiếp theo sẽ được đánh giá trên
+đã lựa chọn. Các thuật toán tiếp theo được đánh giá trên
 cùng cách phân chia fold để so sánh khả năng phân biệt hai lớp,
 đặc biệt là mức giảm FPR trong khi duy trì Recall phù hợp.
 
@@ -935,7 +1062,6 @@ Các kết quả trên chỉ đánh giá bài toán phân loại cửa sổ ản
 xám kích thước $24 \times 24$ pixel thành face hoặc non-face.
 Chúng chưa trực tiếp phản ánh hiệu quả phát hiện và định vị
 khuôn mặt trên ảnh đầy đủ.
-mô hình tuyến tính) để làm mốc so sánh.
 
 \section{Quy trình huấn luyện}
 \label{sec:quy_trinh_huan_luyen}
@@ -1065,7 +1191,7 @@ bằng \texttt{sklearn.base.clone}, huấn luyện trên
 và dự đoán thành công, trả về đủ 503 nhãn thuộc tập
 $\{0,1\}$. Các mô hình cũng cung cấp được điểm quyết định
 hoặc xác suất lớp face có giá trị hữu hạn để phục vụ
-đánh giá ROC-AUC ở bước tiếp theo.
+đánh giá ROC-AUC.
 
 Đối với ba Pipeline có \texttt{StandardScaler},
 thuộc tính \texttt{n\_samples\_seen\_} bằng 2\,008.
@@ -1078,42 +1204,63 @@ cả ba Pipeline đều đạt điều kiện kiểm tra.
 
 Thử nghiệm trên một fold chỉ xác nhận khả năng thực thi
 và kiểm tra cách xử lý dữ liệu, chưa được dùng để
-xếp hạng các mô hình. Việc đánh giá hiệu năng đầy đủ
-sẽ sử dụng cả năm fold và báo cáo trung bình cùng
-độ lệch chuẩn. Tập validation gồm 540 mẫu và tập test
+xếp hạng các mô hình. Đánh giá hiệu năng đầy đủ ở
+Chương~\ref{chap:thucnghiem} dùng cả năm fold và báo cáo trung bình
+cùng độ lệch chuẩn. Tập validation gồm 540 mẫu và tập test
 gồm 538 mẫu chưa được sử dụng trong bước kiểm tra này.
 \subsection{Môi trường thực thi và khả năng chạy lại}
 
-Môi trường thực nghiệm của nhóm sử dụng Python 3.12.4,
-Scikit-learn 1.9.1, NumPy 2.4.6, pandas 3.0.5
-và SciPy 1.18.1. Các phiên bản thư viện được ghi trong
-tệp \texttt{requirements-week6.txt};
-cấu trúc thư mục và cách thực thi được trình bày
-trong \texttt{README\_WEEK6.md}.
+Môi trường thực nghiệm sử dụng Python 3.12, Scikit-learn 1.9.1, NumPy 2.4.6,
+pandas 3.0.5, SciPy 1.18.1, scikit-image 0.26.0 \cite{vanderwalt2014} và OpenCV bản 4
+\cite{bradski2000}. OpenCV bản 5 không còn lớp \texttt{CascadeClassifier} nên không dùng
+được cho phần so sánh. Toàn bộ thư viện được ghi trong \texttt{requirements.txt}.
 
-Notebook sử dụng đường dẫn tương đối từ thư mục dự án
-và kiểm tra sự tồn tại của các tệp đầu vào trước khi nạp.
-Gói kiểm tra bao gồm notebook, dữ liệu đặc trưng đã xử lý,
-nhãn, metadata, chỉ số chia tập và phân công fold,
-giúp chạy lại các bước hiện có mà không cần sử dụng
-biến còn lưu trong bộ nhớ từ notebook tuần 4.
+Mã nguồn dùng đường dẫn tương đối từ thư mục dự án và cố định
+\texttt{random\_state} hoặc seed bằng 42. Khả năng chạy lại được kiểm tra, với hỗ trợ của Claude, trên
+một máy Linux có môi trường cài mới từ \texttt{requirements.txt}: kết quả kiểm định chéo và
+test của AdaBoost, Random Forest trùng với kết quả đã lưu ở tuần 6. Riêng thời gian chạy phụ thuộc máy nên không thể trùng khớp. Tệp
+\texttt{chay\_lai.py} tự động so các chỉ số chính với kết quả đã báo cáo.
 
-Nhóm đã sao chép cấu trúc tối thiểu sang thư mục
-\texttt{Test Week6 Repro}, có khoảng trắng trong tên,
-và thực thi toàn bộ notebook bằng kernel mới.
-Kết quả ghi nhận không có cell kết thúc bằng lỗi;
-tệp phân công fold giữ nguyên mã băm SHA-256;
-số liệu baseline khớp mốc tham chiếu;
-sáu Pipeline vượt qua kiểm tra kỹ thuật trên fold 1.
+\section{Quy trình phát hiện trên ảnh đầy đủ}
+\label{sec:quytrinh_phathien}
+Hình~\ref{fig:luong_phathien} mô tả các bước xử lý một ảnh đầu vào.
 
-Phạm vi kiểm tra hiện tại gồm đánh giá baseline trên
-năm fold và kiểm tra sáu Pipeline trên một fold.
-Tập validation giữ riêng và tập test chưa được sử dụng
-để huấn luyện hoặc đánh giá mô hình.
-Thử nghiệm này xác nhận khả năng chạy lại trong
-môi trường đã kiểm tra, chưa phải bảo đảm tương thích
-với mọi phiên bản thư viện hoặc hệ điều hành.
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+      node distance=0.45cm,
+      o/.style={draw,rounded corners=3pt,fill=black!5,minimum height=1.5cm,
+                text width=2.25cm,align=center,font=\small},
+      m/.style={-{Stealth[length=2.5mm]},thick}]
+    \node[o] (a) {Ảnh xám};
+    \node[o,right=of a] (b) {Kim tự tháp ảnh (hệ số 1,1)};
+    \node[o,right=of b] (c) {Ảnh tích phân mỗi mức};
+    \node[o,right=of c] (d) {Cửa sổ $24\times24$, bước 2};
+    \node[o,right=of d] (e) {AdaBoost loại sớm từng mốc};
+    \node[o,right=of e] (f) {Gộp khung, bỏ nhóm ít khung};
+    \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[m] (\x) -- (\y);
+  \end{tikzpicture}}
+  \caption{Quy trình phát hiện khuôn mặt trên ảnh đầy đủ}
+  \label{fig:luong_phathien}
+\end{figure}
+
+\begin{enumerate}
+  \item Ảnh được chuyển sang mức xám và thu nhỏ dần. Mức đầu tiên ứng với kích thước
+  khuôn mặt nhỏ nhất cần tìm; bỏ qua các mặt nhỏ hơn giúp giảm mạnh số cửa sổ.
+  \item Ở mỗi mức, ảnh tích phân được tính một lần. Đặc trưng Haar-like của mọi cửa sổ
+  được lấy trực tiếp từ ảnh tích phân này, không cần cắt từng ảnh con.
+  \item Các stump được cộng dần. Tại một số mốc, cửa sổ có điểm tích lũy thấp hơn ngưỡng
+  mốc bị loại. Ngưỡng mốc được đặt để giữ 99,5\% khuôn mặt của tập validation.
+  \item Ảnh lật gương được quét thêm một lần để kết quả không phụ thuộc hướng mặt.
+  \item Cửa sổ có điểm vượt ngưỡng cuối được gộp theo IoU $\ge 0{,}4$. Nhóm có số khung ít
+  hơn mức tối thiểu bị bỏ.
+\end{enumerate}
+Ngưỡng cuối và số khung tối thiểu được chọn trên tập validation, sau đó giữ nguyên khi
+đánh giá.
+
 \section{Phương pháp và chỉ số đánh giá}
+\label{sec:chiso}
 
 \paragraph{Chiến lược đánh giá.}
 
@@ -1129,18 +1276,21 @@ nội dung tương tự.
 Giữ nhóm trong cùng một tập giúp hạn chế
 kết quả đánh giá quá lạc quan.
 
-Trong giai đoạn huấn luyện tiếp theo, nhóm dự kiến
+Khi so sánh các mô hình, nhóm
 sử dụng kiểm định chéo 5-fold trên tập train bằng
 \texttt{StratifiedGroupKFold}.
 Các fold giữ nhóm không giao nhau và cố gắng
 duy trì tỷ lệ lớp.
-Kết quả sẽ được báo cáo bằng trung bình
+Kết quả được báo cáo bằng trung bình
 và độ lệch chuẩn qua các fold.
 
 Tập validation phục vụ lựa chọn cấu hình
 và ngưỡng quyết định nếu cần.
-Tập test chỉ được sử dụng để đánh giá cuối
-sau khi hoàn tất các lựa chọn.
+Tập test chỉ dùng để đánh giá, không dùng để chọn cấu hình.
+Tuy vậy, cùng tập test này đã được đánh giá ở nhiều giai đoạn
+(tuần 6, tuần 8 và giai đoạn hoàn thiện), nên không còn là dữ liệu
+hoàn toàn chưa thấy. Vì lý do đó, nhóm bổ sung một tập ảnh thực độc lập,
+chỉ đánh giá một lần (Mục~\ref{subsec:anhthuc}).
 Mọi phép biến đổi cần khớp tham số đều được
 khớp trên phần huấn luyện của từng fold.
 
@@ -1208,7 +1358,7 @@ F_1=\frac{2TP}{2TP+FP+FN},
     \end{tabularx}
 \end{table}
 
-ROC-AUC sẽ được tính từ điểm dự đoán liên tục
+ROC-AUC được tính từ điểm dự đoán liên tục
 hoặc xác suất của lớp face.
 Ma trận nhầm lẫn được sử dụng để trình bày
 số lượng TP, FP, TN và FN.
@@ -1216,18 +1366,24 @@ số lượng TP, FP, TN và FN.
 Dù hai lớp hiện có số lượng gần cân bằng,
 nhóm vẫn báo cáo riêng Precision, Recall và FPR
 để thể hiện các loại lỗi mà Accuracy không phân biệt.
-Các mô hình sẽ được so sánh với mô hình cơ sở
+Các mô hình được so sánh với mô hình cơ sở
 dự đoán lớp đa số xác định từ dữ liệu huấn luyện.
 
 \paragraph{Phạm vi diễn giải.}
 
 Các chỉ số trên đánh giá phân loại cửa sổ
 $24 \times 24$ thành face/non-face.
-Kết quả này chưa trực tiếp thể hiện hiệu quả
-định vị khuôn mặt trên ảnh lớn.
+Hiệu quả định vị khuôn mặt trên ảnh đầy đủ được đánh giá riêng
+ở Mục~\ref{sec:phathien}.
 
 \section{Kết luận chương 2}
-\huongdan{Tóm tắt nội dung chương và dẫn dắt sang chương sau.}
+Chương 2 đã phát biểu bài toán ở hai mức: phân loại nhị phân ảnh con $24\times24$ và phát
+hiện khuôn mặt trên ảnh đầy đủ. Nhóm đặt mục tiêu DR $\ge90\%$, FPR $\le5\%$ và ROC-AUC
+$\ge0{,}90$; chọn AdaBoost làm phương pháp chính, năm thuật toán khác cùng HOG kết hợp SVM
+tuyến tính làm đối chiếu và mô hình đoán lớp đa số làm mốc cơ sở. Việc chia dữ liệu theo người
+và theo ảnh nguồn, đặt bước chuẩn hóa trong Pipeline và chọn ngưỡng trên validation giúp hạn
+chế rò rỉ dữ liệu. Chương 3 trình bày dữ liệu, kết quả huấn luyện, quá trình cải tiến và đánh
+giá trên ảnh thực.
 
 % =====================================================================
 %  CHƯƠNG 3
@@ -1308,10 +1464,15 @@ chấp nhận sau khi kiểm tra nội dung.
 Nhóm bổ sung 783 ảnh không có khuôn mặt từ các nhóm đồ vật, động vật và công
 trình của Caltech-101 \cite{caltech101data} (giấy phép CC BY 4.0), không dùng lại
 nhóm \texttt{BACKGROUND\_Google} của bộ ban đầu. Từ 940 ảnh lấy ngẫu nhiên, bộ dò
-MTCNN loại 116 ảnh nghi có khuôn mặt, kiểm tra gần trùng loại 2 ảnh và bước duyệt
+MTCNN \cite{zhang2016} loại 116 ảnh nghi có khuôn mặt, kiểm tra gần trùng loại 2 ảnh và bước duyệt
 trực quan có hỗ trợ của công cụ AI loại thêm 39 ảnh. Trong số còn lại, 626 ảnh dùng để tạo 4\,482 mẫu
 nền $24\times24$ cho huấn luyện và 157 ảnh thuộc các nhóm khác chỉ dùng để đánh
 giá báo nhầm.
+
+\paragraph{Ảnh thực để đánh giá độc lập.}
+Nhóm dùng 435 ảnh của nhóm \texttt{Faces} thuộc Caltech-101. Mỗi ảnh chụp một người trong
+bối cảnh thật (văn phòng, hành lang, ngoài trời) và có khung đầu gán sẵn trong bộ dữ liệu.
+Không ảnh nào trong nhóm này được dùng để huấn luyện, chọn ngưỡng hay chọn mô hình.
 
 \subsection*{Quy mô và đặc điểm dữ liệu đã kiểm kê}
 
@@ -1386,15 +1547,8 @@ khẳng định mọi nhãn đều chính xác.
 Theo thiết kế của đề tài, một mẫu phân loại là một
 ảnh con xám kích thước $24 \times 24$ pixel,
 tương ứng với 576 giá trị cường độ xám.
-Tập ảnh con cuối cùng chưa được tạo tại thời điểm
-kiểm kê nguồn dữ liệu này.
-
-Đầu vào dự kiến của AdaBoost là vector đặc trưng
-Haar-like, được tính với sự hỗ trợ của Integral Image.
-Số đặc trưng Haar-like phụ thuộc ngân hàng đặc trưng
-được xây dựng; số lượng này chưa được xác định.
-Do đó, 576 là số giá trị pixel của ảnh con,
-không phải số đặc trưng Haar-like.
+Đầu vào của mô hình là 258 đặc trưng Haar-like dạng số thực
+được tính từ 576 điểm ảnh đó (Mục~\ref{sec:chuanbi}).
 
 Nhãn phân loại được quy ước:
 $y=1$ đối với mẫu khuôn mặt và
@@ -1404,8 +1558,8 @@ không phải nhãn dự đoán của bài toán này.
 
 Số ảnh nguồn đã thu thập không được đồng nhất
 với số mẫu huấn luyện cuối cùng.
-Số mẫu của mỗi lớp sẽ được cập nhật sau khi
-kiểm tra chất lượng và tạo ảnh con.
+Sau khi kiểm tra chất lượng và cắt ảnh con, tập dữ liệu có
+3\,589 mẫu (Bảng~\ref{tab:chia_tap_mohinh}).
 
 \subsection*{Từ điển dữ liệu}
 
@@ -1491,8 +1645,8 @@ rò rỉ dữ liệu khi chia tập ở bước chuẩn bị dữ liệu.
 \subsection{Thống kê và phân bố dữ liệu}
 Khảo sát được thực hiện trên 13\,700 ảnh nguồn,
 gồm 13\,233 ảnh LFW funneled và 467 ảnh nền ứng viên
-Caltech-101. Đây là khảo sát dữ liệu nguồn,
-chưa phải tập ảnh con $24 \times 24$ cuối cùng.
+Caltech-101. Đây là khảo sát dữ liệu nguồn;
+tập ảnh con $24 \times 24$ được khảo sát ở Mục~\ref{sec:eda24}.
 
 \paragraph{Phân bố nhãn hiện có.}
 
@@ -1507,15 +1661,13 @@ chưa phải tập ảnh con $24 \times 24$ cuối cùng.
 \textit{Nhận xét:}
 Có 13\,233 ảnh mang nhãn face theo nguồn LFW,
 chiếm 96,59\% danh mục.
-Tại thời điểm tạo biểu đồ, chưa có ảnh nền nào
-được ghi nhận là mẫu non-face đã chấp nhận.
-Có 467 ảnh chưa được gán nhãn mẫu, chiếm 3,41\%.
+Biểu đồ được lập trước khi duyệt ảnh nền, nên cả 467 ảnh
+Caltech-101 còn ở trạng thái chưa gán nhãn, chiếm 3,41\%.
 
-Nhóm ``Chưa xác định'' được đếm từ các nhãn còn trống,
-có thể gồm ảnh chưa kiểm tra, cần xem lại hoặc bị loại
-khỏi nguồn mẫu âm. Biểu đồ phản ánh cơ cấu nguồn
-và tiến độ hoàn thiện nhãn, chưa thể hiện phân bố lớp
-của tập huấn luyện cuối cùng.
+Sau khi duyệt, 390 ảnh được chấp nhận làm nguồn nền.
+Số ảnh mặt gấp khoảng 34 lần số ảnh nền, nên không thể dùng
+trực tiếp ảnh nguồn làm mẫu: mỗi ảnh nền phải được cắt thành
+nhiều ảnh con để cân bằng hai lớp.
 
 \paragraph{Thống kê các đại lượng cường độ xám.}
 
@@ -1586,11 +1738,8 @@ giữa các ảnh lớn hơn.
 
 \textit{Giới hạn diễn giải:}
 Các kết quả trên mô tả khác biệt giữa hai nguồn ảnh,
-chưa thể được xem là khác biệt giữa hai lớp
-face và non-face do nhãn ảnh nền chưa hoàn thiện.
-Đây là các đại lượng phục vụ EDA, chưa phải
-đặc trưng Haar-like và chưa chứng minh hiệu quả
-phân loại của mô hình.
+không phải khác biệt giữa hai lớp ảnh con mà mô hình
+học. Quan hệ với nhãn được phân tích ở Mục~\ref{sec:eda24}.
 \subsection{Quan hệ giữa các đặc trưng}
 
 Phân tích sử dụng hai đại lượng mô tả ảnh:
@@ -1675,27 +1824,80 @@ nghịch biến theo thứ hạng.
     nhận biết khuôn mặt.
 \end{enumerate}
 
-\paragraph{Phạm vi và phần cần bổ sung.}
+\subsection{Khảo sát ảnh con và quan hệ giữa đặc trưng với nhãn}
+\label{sec:eda24}
+Phần này khảo sát chính tập ảnh con $24\times24$ mà mô hình sử dụng. Mọi phân tích liên
+quan đến nhãn chỉ tính trên 2\,511 mẫu của tập train, để không dùng thông tin của
+validation và test.
 
-Hai đại lượng trên mô tả độ sáng và mức phân tán
-cường độ xám toàn ảnh, chưa phải đặc trưng Haar-like.
-Kết quả hiện tại phục vụ phân tích quan hệ giữa
-các đại lượng EDA, chưa chứng minh khả năng
-phân loại của mô hình.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/eda24_mau.png}
+  \caption{Một số mẫu $24\times24$ chọn ngẫu nhiên từ tập train}
+  \label{fig:eda24_mau}
+\end{figure}
 
-Do nhãn non-face của nguồn ảnh nền chưa hoàn thiện,
-chưa thể kết luận về quan hệ giữa các đặc trưng
-với nhãn face/non-face.
-Phân tích này sẽ được bổ sung trên tập ảnh con
-$24 \times 24$ có nhãn đã xác nhận để hoàn thiện
-yêu cầu của Tiêu chí 5.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\linewidth]{images/eda24_phan_bo_lop.png}
+  \caption{Phân bố hai lớp trong từng tập sau khi cắt ảnh con}
+  \label{fig:eda24_lop}
+\end{figure}
+\textit{Nhận xét:} Sau khi cắt ảnh con, hai lớp gần cân bằng ở cả ba tập; tập train có
+1\,277 mẫu mặt và 1\,234 mẫu nền. Vì vậy không cần lấy mẫu lại hay đặt trọng số lớp cho mô
+hình ban đầu, và Accuracy không bị một lớp chi phối.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/eda24_dac_trung_nhan.png}
+  \caption{Hai đặc trưng Haar-like thuộc hai loại khác nhau có tương quan mạnh với nhãn.
+  Trái: vị trí đặc trưng trên ảnh trung bình của mỗi lớp (ô gạch chéo mang dấu âm). Phải: phân
+  bố giá trị theo lớp trên tập train}
+  \label{fig:eda24_dactrung}
+\end{figure}
+
+Tương quan giữa từng đặc trưng và nhãn được đo bằng hệ số Pearson $r$ với nhãn 0/1. Kết quả
+theo loại đặc trưng ở Bảng~\ref{tab:eda24_tuongquan}.
+\begin{table}[H]
+  \centering\small
+  \caption{Độ lớn tương quan $|r|$ giữa đặc trưng Haar-like và nhãn (tập train)}
+  \label{tab:eda24_tuongquan}
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Loại đặc trưng} & \textbf{Số đặc trưng} & \textbf{$|r|$ trung bình} & \textbf{$|r|$ lớn nhất}\\
+    \midrule
+    Hai ô ngang (\texttt{two\_x}) & 65 & 0,190 & 0,601\\
+    Hai ô dọc (\texttt{two\_y}) & 65 & 0,197 & 0,403\\
+    Ba ô ngang (\texttt{three\_x}) & 39 & 0,190 & 0,561\\
+    Ba ô dọc (\texttt{three\_y}) & 39 & 0,184 & 0,454\\
+    Bốn ô (\texttt{four}) & 50 & 0,175 & 0,524\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Nhận xét và ý nghĩa đối với xây dựng mô hình.}
+\begin{enumerate}
+  \item \textbf{Ảnh trung bình của lớp mặt có cấu trúc rõ, của lớp nền gần như phẳng.} Trán
+  sáng, mắt và miệng tối, hai góc trên tối do tóc và nền. Các đặc trưng so sánh vùng sáng với
+  vùng tối vì vậy phù hợp với bài toán.
+  \item \textbf{Không đặc trưng nào đủ phân loại một mình.} Đặc trưng mạnh nhất có $|r|=0{,}60$
+  và hai phân bố ở Hình~\ref{fig:eda24_dactrung} vẫn chồng lấn. Chỉ 6 trong 258 đặc trưng có
+  $|r|>0{,}5$, trong khi 83 đặc trưng có $|r|<0{,}1$. Đây là lý do chọn phương pháp kết hợp
+  nhiều bộ phân loại yếu.
+  \item \textbf{Các đặc trưng ít trùng lặp mạnh.} Chỉ 0,17\% số cặp đặc trưng có tương quan với
+  nhau lớn hơn 0,8, nên việc giữ nhiều đặc trưng vẫn đem lại thông tin khác nhau.
+  \item \textbf{Độ sáng có thể là tín hiệu do nguồn ảnh.} Ảnh mặt tối hơn ảnh nền (cường độ trung
+  bình 124,3 so với 149,7; $r=-0{,}27$). Khác biệt này một phần đến từ cách chụp của hai nguồn,
+  không phải từ bản chất khuôn mặt. Đặc trưng Haar-like đo chênh lệch nên không phụ thuộc mức
+  sáng chung, nhưng vẫn phụ thuộc độ tương phản; đó là lý do mô hình cải tiến chia đặc trưng
+  cho độ lệch chuẩn của cửa sổ.
+\end{enumerate}
 
 \subsection{Phát hiện vấn đề chất lượng dữ liệu}
 
 Kiểm tra được thực hiện trên danh mục 13\,700 ảnh nguồn.
 Sau khi duyệt nguồn nền, nhóm nguồn được chọn gồm
 13\,623 ảnh: 13\,233 ảnh LFW và 390 ảnh nền Caltech-101.
-Đây chưa phải tập mẫu $24 \times 24$ cuối cùng.
 
 \begin{table}[H]
     \centering
@@ -1826,8 +2028,8 @@ Trong nhóm được chọn, ảnh face chiếm 97,14\%
 và ảnh non-face chiếm 2,86\%.
 Tỷ lệ số ảnh face/non-face xấp xỉ 33,93:1,
 cho thấy mức chênh lệch lớn ở cấp ảnh nguồn.
-Phân bố này cần được cập nhật sau khi tạo
-tập mẫu $24 \times 24$.
+Mất cân bằng này được xử lý khi cắt ảnh con
+(Mục~\ref{sec:chuanbi}).
 
 \paragraph{Nguy cơ rò rỉ dữ liệu.}
 
@@ -1841,10 +2043,11 @@ Ngoài ra, các mẫu con được tạo từ cùng một ảnh nguồn
 có thể chia sẻ nội dung tương tự.
 Đây là các nguy cơ cần kiểm soát khi thiết kế
 cách chia tập theo người và theo ảnh nguồn.
-Hiện chưa có kết quả kiểm tra giao nhau giữa
-các tập để kết luận đã xảy ra rò rỉ.
+Kết quả kiểm tra giao nhau giữa các tập sau khi chia
+được trình bày ở Mục~\ref{sec:chuanbi}.
 
 \section{Chuẩn bị dữ liệu cho mô hình}
+\label{sec:chuanbi}
 \subsection{Xử lý vấn đề chất lượng dữ liệu}
 
 \paragraph{Lựa chọn nguồn và xử lý nhãn trống.}
@@ -1938,28 +2141,20 @@ Kết quả có 6\,139 nhóm phục vụ chia tập.
 
 Mã nhóm là thông tin chuẩn bị cho bước chia dữ liệu.
 Việc giữ nhóm và kiểm tra giao nhau giữa các tập
-sẽ được thực hiện trong phần chuẩn bị dữ liệu
-cho mô hình.
+được thực hiện khi chia dữ liệu, ở cuối mục này.
 
 \paragraph{Mất cân bằng và phạm vi xử lý.}
 
 Bước xử lý nguồn giữ nguyên 13\,233 ảnh face
 và 390 ảnh non-face.
-Chênh lệch số lượng giữa hai nhóm chưa được
-cân bằng ở bước này.
-Chiến lược lấy mẫu và cân bằng sẽ được xác định
-khi chuẩn bị tập mẫu cho mô hình;
-nếu áp dụng lấy mẫu lại, chỉ thực hiện
-trên tập huấn luyện.
+Chênh lệch được cân bằng ở bước tạo mẫu: lấy 1\,800 ảnh mặt
+và cắt 1\,800 mẫu nền từ 390 ảnh nền. Không lấy mẫu lại
+(oversampling) sau khi chia tập.
 
 Danh sách nguồn được giữ được lưu tại
 \texttt{clean\_source\_manifest.csv};
 danh sách nguồn không sử dụng được lưu tại
 \texttt{excluded\_source\_manifest.csv}.
-Các kết quả trên mô tả xử lý ảnh nguồn,
-chưa phải thống kê của tập mẫu
-$24 \times 24$ cuối cùng.
-
 
 \paragraph{Tạo mẫu và mã hóa nhãn.}
 
@@ -2060,8 +2255,7 @@ Nhãn, mã người, mã nhóm và thông tin nguồn
 Phép chia cho 255 và bộ đặc trưng Haar-like cố định
 không cần khớp tham số từ dữ liệu.
 Mọi bước lựa chọn đặc trưng theo nhãn hoặc
-biến đổi cần \texttt{fit} trong giai đoạn sau
-chỉ được khớp trên tập train.
+biến đổi cần \texttt{fit} chỉ được khớp trên tập train.
 
 Tập validation phục vụ lựa chọn cấu hình;
 tập test được giữ lại cho đánh giá cuối cùng.
@@ -2086,8 +2280,8 @@ Notebook sử dụng đường dẫn tương đối và kiểm tra
 các tệp đầu vào trước khi thực thi.
 Dữ liệu đặc trưng đã xử lý được đóng gói cùng
 mã nguồn; các phiên bản thư viện và hướng dẫn chạy
-được lưu trong \texttt{requirements-week6.txt}
-và \texttt{README\_WEEK6.md}.
+được lưu trong \texttt{requirements.txt}
+và \texttt{README.md}.
 Việc chạy lại từ đầu được sử dụng để kiểm tra
 mã không phụ thuộc vào các biến còn lưu trong bộ nhớ.
 
@@ -2225,9 +2419,8 @@ trung bình của năm fold; chưa thực hiện kiểm định
 Đối với thuật toán trọng tâm AdaBoost sử dụng
 Decision Stump, Recall trung bình đạt 97,02\% và
 FPR đạt 4,05\%. Mô hình sử dụng đặc trưng Haar-like
-và boosting để phân loại cửa sổ ảnh; kết quả này
-chưa đại diện cho một hệ thống Viola--Jones hoàn chỉnh
-có cascade và quét ảnh đa tỷ lệ.
+và boosting để phân loại cửa sổ ảnh. Kết quả của cascade
+và quét ảnh đa tỷ lệ được trình bày từ Mục~\ref{sec:ada_numpy}.
 
 So với baseline luôn dự đoán face, sáu mô hình học máy
 đều giảm FPR, đồng thời duy trì Recall trung bình
@@ -2828,7 +3021,7 @@ Cột FP và FN là tổng số lỗi tương ứng trên toàn bộ dự đoán
     để giảm chi phí huấn luyện.
 
   \item \textbf{Giảm độ sâu của Decision Tree.}
-    Trên 258 đặc trưng và với \texttt{min\_samples\_leaf=2},
+    Giữ nguyên 258 đặc trưng và số mẫu tối thiểu tại lá bằng 2,
     giảm độ sâu tối đa từ 5 xuống 3 làm số lá trung bình giảm từ
     $30{,}2$ xuống $8{,}0$. Số bỏ sót giảm 5, nhưng số báo nhầm
     tăng 36, tương ứng FPR tăng $2{,}92$ điểm phần trăm.
@@ -2851,7 +3044,7 @@ và Recall cao hơn bản chọn 128 đặc trưng, đồng thời có ít lỗi
 và FN hơn. Đây là kết quả trên các cửa sổ ảnh xám $24 \times 24$
 thuộc tập huấn luyện, được đánh giá bằng dự đoán ngoài fold.
 
-\section{Khả năng tổng quát hóa và lựa chọn mô hình cuối}
+\section{Khả năng tổng quát hóa của mô hình phân loại ảnh con}
 
 \subsection{Khả năng tổng quát hóa}
 \label{subsec:week8_generalization}
@@ -2917,9 +3110,9 @@ chia vượt mục tiêu $5\%$. $F_1$ trên test nằm trong khoảng
 $0{,}9449$ đến $0{,}9786$ quan sát được qua các fold.
 Các kết quả này áp dụng cho phân loại cửa sổ ảnh xám
 $24 \times 24$ pixel. Việc đánh giá vị trí khuôn mặt trên ảnh
-đầy đủ cần dữ liệu có nhãn khung bao.
+đầy đủ được trình bày ở Mục~\ref{sec:phathien}.
 
-\subsection{Lựa chọn mô hình cuối cùng}
+\subsection{Lựa chọn thuật toán cho bước phát hiện}
 \label{subsec:week8_final_model_choice}
 
 Trong các cấu hình đạt cả ba mục tiêu khi xét trung bình CV,
@@ -2940,7 +3133,40 @@ cần xét đóng góp tổng hợp của các cây. Nhóm chọn giữ
 258 đặc trưng vì cấu hình này có Recall cao hơn biến thể
 128 đặc trưng với cùng thiết lập AdaBoost.
 
+\section{Đối chiếu với HOG kết hợp SVM tuyến tính}
+\label{sec:hog}
+Để tách ảnh hưởng của loại đặc trưng khỏi thuật toán, HOG kết hợp SVM tuyến tính ($C=1$)
+được đánh giá trên đúng năm fold theo nhóm của tuần 6. Trong cùng lần chạy, AdaBoost và
+Random Forest được huấn luyện lại và cho kết quả trùng với tuần 6.
+\begin{table}[H]
+  \centering\small
+  \caption{HOG + SVM tuyến tính so với Haar-like + AdaBoost và Random Forest
+  (CV: trung bình $\pm$ độ lệch chuẩn qua 5 fold, tập train)}
+  \label{tab:hog}
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Chỉ số} & \textbf{HOG + SVM} & \textbf{Haar + AdaBoost} & \textbf{Haar + RF}\\
+    \midrule
+    Số đặc trưng & 900 & 258 & 258\\
+    $F_1$ (CV) & $0{,}9641\pm0{,}0053$ & $0{,}9656\pm0{,}0116$ & $0{,}9616\pm0{,}0110$\\
+    DR (CV, \%) & $96{,}87\pm0{,}55$ & $97{,}02\pm1{,}93$ & $95{,}14\pm1{,}96$\\
+    FPR (CV, \%) & $4{,}22\pm0{,}56$ & $4{,}05\pm1{,}08$ & $2{,}84\pm1{,}58$\\
+    ROC-AUC (CV) & $0{,}9942\pm0{,}0018$ & $0{,}9930\pm0{,}0037$ & $0{,}9932\pm0{,}0035$\\
+    \midrule
+    $F_1$ (test) & 0,9735 & 0,9551 & 0,9563\\
+    DR / FPR (test, \%) & 98,35 / 3,05 & 96,30 / 4,41 & 94,65 / 2,71\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Theo kiểm định chéo, ba phương pháp có $F_1$ gần như ngang nhau; chênh lệch nhỏ hơn độ lệch
+chuẩn giữa các fold. HOG + SVM ổn định hơn giữa các fold và cao hơn trên test, cho thấy đặc
+trưng hướng cạnh cũng rất phù hợp với khuôn mặt. Nhóm vẫn dùng Haar-like và AdaBoost cho bước
+phát hiện vì hai lý do: đây là trọng tâm của đề tài, và mỗi đặc trưng Haar-like chỉ cần vài lần
+truy cập ảnh tích phân nên có thể loại cửa sổ nền sau vài stump, trong khi HOG phải tính đủ
+vector đặc trưng cho mỗi cửa sổ trước khi phân loại.
+
 \section{AdaBoost tự cài đặt và bộ phân loại tầng}
+\label{sec:ada_numpy}
 AdaBoost được cài đặt bằng NumPy và đối chiếu với Scikit-learn, cùng 100 vòng.
 Cascade gồm ba tầng 10, 30 và 100 stump; ngưỡng mỗi tầng chọn trên tập
 validation để giữ ít nhất 99,5\% khuôn mặt. Bảng~\ref{tab:numpy_cascade} đo trên
@@ -2954,17 +3180,40 @@ không còn là tập hoàn toàn chưa thấy.
 \hline
 Mô hình & Detection Rate & FPR & ROC-AUC \\
 \hline
-AdaBoost NumPy & 0.9630 & 0.0542 & 0.9940 \\
-AdaBoost sklearn & 0.9630 & 0.0441 & 0.9935 \\
-Cascade 3 tầng & 0.9794 & 0.0949 & -- \\
+AdaBoost NumPy & 0,9630 & 0,0542 & 0,9940 \\
+AdaBoost sklearn & 0,9630 & 0,0441 & 0,9935 \\
+Cascade 3 tầng & 0,9794 & 0,0949 & -- \\
 \hline
 \end{tabular}
 \end{table}
-Bản NumPy cho Detection Rate bằng Scikit-learn nhưng FPR cao hơn. Một khác biệt
-giữa hai bản là tiêu chí chọn stump: NumPy chọn theo sai số có trọng số, còn
-Scikit-learn theo độ giảm Gini. Cascade phát hiện được nhiều khuôn mặt hơn nhưng
-FPR cũng cao hơn, do các ngưỡng được hạ để ưu tiên không bỏ sót và chưa bổ sung
-mẫu nền khó.
+Bản NumPy có cùng Detection Rate với Scikit-learn; FPR cao hơn 1,01 điểm phần trăm, tương ứng 3
+trong 295 mẫu nền. Khác biệt chính giữa hai bản là tiêu chí chọn stump (Mục~\ref{subsec:lythuyet_ada}).
+
+\subsection{Kết quả từng tầng của cascade}
+\begin{table}[H]
+  \centering\small
+  \caption{Kết quả từng tầng cascade trên tập test ($24\times24$)}
+  \label{tab:cascade_tang}
+  \begin{tabular}{cccccccc}
+    \toprule
+    \textbf{Tầng} & \textbf{Số stump} & \textbf{Mặt vào} & \textbf{Nền vào} & $d_k$ & $f_k$ & \textbf{DR tích lũy} & \textbf{FPR tích lũy}\\
+    \midrule
+    1 & 10 & 243 & 295 & 0,9959 & 0,3797 & 0,9959 & 0,3797\\
+    2 & 30 & 242 & 112 & 0,9876 & 0,4464 & 0,9835 & 0,1695\\
+    3 & 100 & 239 & 50 & 0,9958 & 0,5600 & 0,9794 & 0,0949\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Kết quả khớp công thức~\eqref{eq:cascade}: tích các $d_k$ bằng 0,9794 và tích các $f_k$ bằng
+0,0949. Tầng đầu chỉ dùng 10 stump nhưng đã loại 62\% mẫu nền. Các tầng sau loại được ít hơn vì
+mẫu nền còn lại giống khuôn mặt hơn.
+
+Để đo lợi ích của việc loại sớm trong điều kiện quét ảnh, nhóm lấy ngẫu nhiên 100\,000 cửa sổ
+từ 157 ảnh nền. Cascade chỉ cần trung bình 30,4 stump mỗi cửa sổ thay vì 100, nhưng FPR trên
+cửa sổ nền là 7,06\%, cao hơn 2,90\% của AdaBoost 100 vòng. Như vậy cascade giảm khối lượng tính
+toán nhưng làm tăng báo nhầm, do ngưỡng từng tầng được hạ để giữ khuôn mặt và các tầng sau chưa
+được huấn luyện thêm bằng mẫu nền khó. Hạn chế này được xử lý trong mô hình cải tiến ở
+Mục~\ref{sec:phathien}.
 
 \subsection{Khảo sát tham số AdaBoost}
 Hình~\ref{fig:khaosat_ada} khảo sát bản AdaBoost NumPy trên tập validation. Với
@@ -2984,7 +3233,36 @@ vòng, dùng 100 đặc trưng (0,9960) gần tương đương dùng cả 258 đ
 \label{fig:roc_numpy}
 \end{figure}
 
+\subsection{Đường cong học tập và các đặc trưng được chọn}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/ada_duong_cong_hoc_tap.png}
+  \caption{Hàm mất mát mũ và tỷ lệ lỗi theo số vòng boosting (bản NumPy, 258 đặc trưng,
+  learning rate 1,0)}
+  \label{fig:ada_hoctap}
+\end{figure}
+Hình~\ref{fig:ada_hoctap} cho thấy mất mát mũ giảm đều qua các vòng và luôn nằm trên tỷ lệ lỗi
+huấn luyện, đúng với tính chất cận trên của hàm mất mát mũ. Lỗi huấn luyện về 0 sau khoảng 125
+vòng, trong khi lỗi validation giảm từ 15,6\% ở vòng 1 xuống 3,5\% ở vòng 100 và 2,6\% ở vòng
+200. Lỗi validation chưa tăng trở lại nên chưa thấy quá khớp nghiêm trọng trong phạm vi khảo
+sát, nhưng khoảng cách với lỗi huấn luyện cho thấy mô hình vẫn khớp tập train tốt hơn.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/ada_5_stump_dau.png}
+  \caption{Năm Decision Stump đầu tiên trên khuôn mặt trung bình của tập train.
+  Ô gạch chéo mang dấu âm, ô còn lại mang dấu dương}
+  \label{fig:ada_stump}
+\end{figure}
+Các stump đầu tiên có ý nghĩa trực quan (Hình~\ref{fig:ada_stump}): vòng 1 so sánh trán với góc
+trên bên cạnh, vòng 2 và 4 so sánh vùng má sáng với vùng mắt phía trên và vùng dưới má, vòng 3 so
+sánh trán với vùng giữa hai mắt. Trọng số $\alpha$ giảm dần từ 0,92 xuống 0,41 vì các mẫu còn lại
+ngày càng khó. Trong 100 vòng, thuật toán chỉ dùng 83 đặc trưng khác nhau; hai loại đặc trưng hai
+ô chiếm 63\% tổng trọng số. Việc nhiều stump đầu nằm ở viền cửa sổ cũng cho thấy mô hình phụ
+thuộc vào cách cắt ảnh: tóc, mũ hoặc phông nền khác thường quanh khuôn mặt có thể gây bỏ sót.
+
 \section{Phát hiện khuôn mặt trên ảnh đầy đủ}
+\label{sec:phathien}
 \subsection{Bổ sung dữ liệu và đào mẫu nền khó}
 Mô hình được quét đa tỷ lệ trên ảnh LFW \cite{huang2007} kích thước
 $250\times250$ (243 ảnh test) và 157 ảnh nền không dùng khi huấn luyện. Một ảnh
@@ -2999,7 +3277,7 @@ tập huấn luyện rồi huấn luyện lại. Kết quả ở Bảng~\ref{tab
 \centering
 \caption{Ảnh hưởng của dữ liệu bổ sung (cửa sổ nhỏ nhất 36 pixel, bước 4)}
 \label{tab:train_v2}
-\begin{tabular}{p{7.6cm}cc}
+\begin{tabular}{p{6.4cm}cc}
 \hline
 Cấu hình & Phát hiện (test) & Báo nhầm/ảnh nền \\
 \hline
@@ -3014,7 +3292,9 @@ Cấu hình & Phát hiện (test) & Báo nhầm/ảnh nền \\
 \end{table}
 Báo nhầm của cấu hình 5 giảm khoảng 47\% so với ban đầu ở tỷ lệ phát hiện gần
 tương đương. Chỉ cắt mặt vuông (cấu hình 3) không giúp giảm báo nhầm. Chênh lệch
-1--2 điểm phần trăm ở tỷ lệ phát hiện là nhỏ so với cỡ mẫu 243 ảnh.
+1--2 điểm phần trăm ở tỷ lệ phát hiện là nhỏ so với cỡ mẫu 243 ảnh. Nhóm đã tham khảo cột báo
+nhầm khi chọn cấu hình 5 và mô hình v3 bên dưới, nên số báo nhầm trên 157 ảnh nền này có thể lạc
+quan. Đây là một lý do cần tập ảnh thực độc lập ở Mục~\ref{subsec:anhthuc}.
 
 \subsection{Mô hình cải tiến}
 Mô hình cuối (gọi là v3) thay đổi bốn điểm. Thứ nhất, mỗi ảnh mặt có thêm một
@@ -3023,7 +3303,9 @@ biến thể được xoay, dịch, đổi cỡ, đổi sáng và thêm nhiễu.
 trưng, với 300 Decision Stump. Thứ ba, giá trị đặc trưng được chia cho độ lệch
 chuẩn của cửa sổ để giảm ảnh hưởng của ánh sáng. Thứ tư, cửa sổ bị loại sớm khi
 điểm tích lũy thấp hơn ngưỡng tại các mốc 10, 25, 50, 100, 150 và 200 stump; đây
-là dạng cascade mềm, khác với cascade nhiều tầng độc lập ở phần trước.
+là dạng cascade mềm, khác với cascade nhiều tầng độc lập ở phần trước. Trên 60 ảnh nền, mỗi cửa
+sổ chỉ cần trung bình 20,5 stump thay vì 300; thời gian giảm từ 281 xuống 145 ms mỗi ảnh và số
+khung báo nhầm không đổi.
 
 Ảnh được quét cả bản gốc và bản lật gương, sau đó các khung chồng nhau được gộp
 và chỉ nhận nhóm có ít nhất 12 khung. Ngưỡng và số khung được chọn trên
@@ -3058,19 +3340,139 @@ nhóm dùng Python và NumPy, đồng thời nhóm quét mỗi ảnh hai lần. 
 cho mô hình của nhóm ở chỗ dữ liệu huấn luyện và test cùng lấy từ LFW. Bảng này
 cũng không so trực tiếp được với Bảng~\ref{tab:train_v2} vì cài đặt quét khác nhau.
 
+\subsection{Đánh giá độc lập trên ảnh thực}
+\label{subsec:anhthuc}
+Các tập LFW ở trên đã được dùng nhiều lần, và khuôn mặt luôn nằm giữa ảnh. Để có kết quả khách
+quan hơn, nhóm đánh giá trên 435 ảnh thực của nhóm \texttt{Faces} thuộc Caltech-101
+\cite{caltech101data}, kích thước khoảng $510\times330$ pixel, bối cảnh văn phòng, hành lang và
+ngoài trời. Không ảnh nào từng dùng để huấn luyện, chọn ngưỡng hay chọn mô hình. Ngưỡng và số
+khung tối thiểu lấy từ validation LFW và giữ nguyên; cách chấm được chốt trước khi chạy, và tập
+này chỉ được đánh giá một lần.
+
+Khung gán sẵn của Caltech bao cả đầu và tóc, trong khi các bộ phát hiện trả về vùng trán đến
+cằm. Vì vậy vùng mặt chuẩn được suy ra bằng công thức cố định cho mọi ảnh và mọi phương pháp:
+hình vuông có cạnh bằng 0,8 lần chiều rộng khung đầu, tâm ở giữa theo chiều ngang và ở 0,63
+chiều cao tính từ trên xuống. Phát hiện đúng khi IoU $\ge0{,}4$; mỗi mặt ghép một khung, các khung
+còn lại tính là thừa.
+
+Để đo đóng góp của từng giai đoạn cải tiến, ba phiên bản được quét với cùng cài đặt: v1 huấn
+luyện trên dữ liệu ban đầu (258 đặc trưng, 200 vòng); v2 là cấu hình 5 ở
+Bảng~\ref{tab:train_v2}; v3 là mô hình cuối. Cả ba chọn ngưỡng theo cùng quy tắc trên validation,
+với mục tiêu phát hiện 95\%; v1 và v2 không đạt mức này nên dùng mục tiêu 90\%.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Kết quả trên 435 ảnh thực (khuôn mặt nhỏ nhất 60 pixel). KTC: khoảng tin cậy Wilson}
+  \label{tab:anhthuc}
+  \begin{tabular}{lcccc}
+    \toprule
+    & \textbf{v1} & \textbf{v2} & \textbf{v3 (cuối)} & \textbf{OpenCV}\\
+    \midrule
+    Phát hiện đúng & 420/435 & 426/435 & 427/435 & 430/435\\
+    Detection Rate (\%) & 96,6 & 97,9 & 98,2 & 98,9\\
+    KTC 95\% (\%) & 94,4--97,9 & 96,1--98,9 & 96,4--99,1 & 97,3--99,5\\
+    Khung thừa mỗi ảnh & 8,28 & 7,85 & 0,32 & 0,07\\
+    Precision (\%) & 10,4 & 11,1 & 75,4 & 93,5\\
+    Thời gian trung vị (ms/ảnh) & 217 & 217 & 371 & 32\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{images/anh_thuc_froc.png}
+  \caption{Tỷ lệ phát hiện theo số khung thừa khi thay đổi ngưỡng (với OpenCV là
+  \texttt{minNeighbors}). Chấm tròn là điểm làm việc trong Bảng~\ref{tab:anhthuc}}
+  \label{fig:froc}
+\end{figure}
+
+\textit{Nhận xét:}
+\begin{itemize}
+  \item So với mô hình ban đầu, v3 giảm số khung thừa khoảng 26 lần (từ 8,28 xuống 0,32 mỗi ảnh)
+  trong khi tỷ lệ phát hiện không giảm. Đây là cải thiện quan trọng nhất của đề tài.
+  \item Hai điểm làm việc của v2 và v3 khác nhau nên cần xem thêm Hình~\ref{fig:froc}. Ở cùng mức
+  không quá 0,05 khung thừa mỗi ảnh, v2 phát hiện 92,6\%, v3 97,0\% và OpenCV 98,9\%. Dữ liệu bổ
+  sung giúp mô hình đạt được vùng ít báo nhầm mà v1 không đạt; đặc trưng phong phú hơn, biến thể
+  ảnh và chuẩn hóa tương phản của v3 cải thiện tiếp vùng này.
+  \item Tỷ lệ phát hiện của v3 và OpenCV chưa khác biệt có ý nghĩa: hai khoảng tin cậy chồng lấn,
+  và chỉ có 3 ảnh OpenCV đúng mà v3 sai, không có trường hợp ngược lại (kiểm định McNemar chính
+  xác, $p=0{,}25$). OpenCV vẫn tốt hơn rõ về báo nhầm và nhanh hơn khoảng 12 lần.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/anh_thuc_dung.png}
+  \caption{Một số ảnh v3 phát hiện đúng, chọn ngẫu nhiên. Xanh dương: v3; cam: OpenCV.
+  Ảnh từ Caltech-101}
+  \label{fig:anhthuc_dung}
+\end{figure}
+
+\paragraph{Phân tích lỗi.}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/anh_thuc_loi.png}
+  \caption{Lỗi của v3. Hàng trên: bỏ sót khuôn mặt; hàng dưới: phát hiện đúng nhưng có khung thừa.
+  Xanh dương: v3; cam: OpenCV. Ảnh từ Caltech-101}
+  \label{fig:anhthuc_loi}
+\end{figure}
+Trong 8 ảnh bị bỏ sót có 4 ảnh ngược sáng làm mặt rất tối, 2 ảnh mặt bị tay che, 1 ảnh nghiêng đầu
+kèm biểu cảm mạnh và 1 ảnh là tranh vẽ. OpenCV cũng bỏ sót 5 trong 8 ảnh này. Khung thừa xuất hiện ở
+117 ảnh; các ví dụ ở Hình~\ref{fig:anhthuc_loi} cho thấy chúng thường nằm ở vùng cổ, tranh ảnh dán
+tường và chữ. Cổ và vai không có trong mẫu nền, vì ảnh nền được chọn là ảnh không có người. Đây là
+nguyên nhân có khả năng nhất và cũng gợi ý cách cải thiện.
+
+\paragraph{Giới hạn của đánh giá.} Tập này chỉ có vài chục người, mỗi ảnh một khuôn mặt lớn và gần
+chính diện. Các ảnh cùng người không độc lập với nhau nên khoảng tin cậy thật rộng hơn khoảng đã
+tính. Kết quả chưa đại diện cho ảnh đông người, mặt nhỏ hoặc mặt nghiêng nhiều.
+
 \subsection{Ứng dụng minh họa}
-Nhóm xây dựng ứng dụng trên máy tính (\texttt{demo\_webcam.py}) cho phép phát hiện
-khuôn mặt từ webcam hoặc ảnh có sẵn, điều chỉnh độ chặt và hiển thị đồng thời kết
-quả của nhóm và OpenCV. Ứng dụng chỉ xác định vị trí khuôn mặt, không nhận dạng
-danh tính.
+Nhóm xây dựng ứng dụng trên máy tính (\texttt{demo\_webcam.py}) cho phép phát hiện khuôn mặt từ
+webcam hoặc ảnh có sẵn, điều chỉnh độ chặt và kích thước khuôn mặt nhỏ nhất, hiển thị đồng thời
+kết quả của nhóm và OpenCV cùng thời gian xử lý (Hình~\ref{fig:demo}). Ứng dụng chỉ xác định vị trí
+khuôn mặt, không nhận dạng danh tính.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{images/demo_ung_dung.png}
+  \caption{Giao diện ứng dụng ở chế độ so sánh. Xanh lá: mô hình của nhóm; xanh dương: OpenCV.
+  Ảnh từ Caltech-101 \cite{caltech101data}}
+  \label{fig:demo}
+\end{figure}
+
+\section{Lựa chọn mô hình cuối và đối chiếu mục tiêu}
+\label{sec:chotmohinh}
+Đề tài có hai lựa chọn ở hai mức khác nhau. Ở mức ảnh con, AdaBoost với 258 đặc trưng được chọn
+dựa trên kiểm định chéo (Mục~\ref{subsec:week8_final_model_choice}). Ở mức ảnh đầy đủ, mô hình cuối
+là v3, vẫn là AdaBoost với Decision Stump nhưng huấn luyện trên dữ liệu mở rộng.
+\begin{table}[H]
+  \centering\small
+  \caption{Đối chiếu kết quả với mục tiêu đã đặt ở Bảng~\ref{tab:muctieu}}
+  \label{tab:doichieu_muctieu}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c c}
+    \toprule
+    \textbf{Chỉ số (test, ảnh $24\times24$)} & \textbf{Mục tiêu} & \textbf{Mô hình cơ sở} & \textbf{AdaBoost 258 đặc trưng}\\
+    \midrule
+    Detection Rate & $\ge90\%$ & 100\% & 96,30\% (đạt)\\
+    FPR & $\le5\%$ & 100\% & 4,41\% (đạt)\\
+    ROC-AUC & $\ge0{,}90$ & 0,50 & 0,9935 (đạt)\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+Mô hình cơ sở luôn đoán ``khuôn mặt'' nên có DR 100\% nhưng nhận nhầm toàn bộ mẫu nền. AdaBoost bản
+Scikit-learn đạt cả ba mục tiêu. Bản NumPy đạt DR và ROC-AUC nhưng FPR là 5,42\%, vượt mục tiêu 0,42
+điểm phần trăm ở ngưỡng mặc định; nhóm giữ nguyên số liệu này, không chỉnh ngưỡng theo test.
+
+FPR 4--5\% trên ảnh con vẫn quá cao khi quét ảnh đầy đủ, vì mỗi ảnh có hàng chục nghìn cửa sổ. Đó là
+lý do v1 tạo ra hơn 8 khung thừa mỗi ảnh và là động lực để xây dựng v3. v3 được chọn làm mô hình cuối
+vì ít báo nhầm nhất trong các phiên bản của nhóm, giữ được tỷ lệ phát hiện, vẫn giải thích được từng
+stump. Cái giá là thời gian xử lý cao hơn, khoảng 0,4 giây cho ảnh $510\times330$ trên một nhân CPU
+của máy đo; ứng dụng webcam giảm chi phí này bằng cách tăng kích thước khuôn mặt nhỏ nhất.
 
 \section{Kết luận chương 3}
-Chương 3 đã trình bày dữ liệu, thực nghiệm phân loại ảnh con và phát hiện trên ảnh
-đầy đủ. AdaBoost tự cài đặt cho kết quả gần với Scikit-learn. Mẫu nền khó kết hợp
-với việc bổ sung ảnh mặt giúp giảm báo nhầm, trong khi chỉ thêm ảnh nền làm lệch
-lớp và giảm tỷ lệ phát hiện ở ngưỡng mặc định. Mô hình cuối đạt 97,9\% trên ảnh
-test LFW nhưng vẫn kém OpenCV về báo nhầm và tốc độ.
-
+Chương 3 đã trình bày toàn bộ quy trình từ dữ liệu, huấn luyện, phân tích lỗi, cải tiến đến đánh giá
+trên ảnh thực. Trên ảnh con, AdaBoost tự cài đặt cho kết quả gần với Scikit-learn và ngang với HOG kết
+hợp SVM theo kiểm định chéo. Trên ảnh đầy đủ, dữ liệu mở rộng, đào mẫu nền khó và chuẩn hóa tương phản
+giúp số khung thừa giảm từ 8,28 xuống 0,32 mỗi ảnh, với tỷ lệ phát hiện 98,2\% trên 435 ảnh thực độc
+lập. Haar Cascade của OpenCV vẫn tốt hơn về báo nhầm và tốc độ.
 
 
 % =====================================================================
@@ -3079,34 +3481,42 @@ test LFW nhưng vẫn kém OpenCV về báo nhầm và tốc độ.
 \unnumberedchapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
 
 \section*{1. Kết quả đạt được}
-Đề tài đã cài đặt AdaBoost với Decision Stump bằng NumPy, đạt ROC-AUC 0,9940 so với
-0,9935 của Scikit-learn trên ảnh con $24\times24$; xây dựng cascade ba tầng; khảo sát
-số vòng, learning rate và số đặc trưng; bổ sung 783 ảnh nền đã lọc và đào mẫu nền
-khó. Trên ảnh test LFW, bộ phát hiện đa tỷ lệ cuối cùng đạt 97,9\% phát hiện và
-0,09 khung báo nhầm mỗi ảnh nền. Kết quả đã được so sánh với Haar Cascade của OpenCV
-và minh họa bằng ứng dụng webcam.
-
+Đề tài đã hoàn thành các nhiệm vụ đặt ra:
+\begin{itemize}
+  \item Xây dựng tập 3\,589 ảnh con $24\times24$ từ LFW và Caltech-101, chia theo người và theo ảnh nguồn,
+  trích xuất đặc trưng Haar-like bằng ảnh tích phân.
+  \item Cài đặt AdaBoost với Decision Stump bằng NumPy, đạt ROC-AUC 0,9940 trên test, so với 0,9935 của
+  Scikit-learn; khảo sát số vòng, learning rate và số đặc trưng.
+  \item Xây dựng cascade ba tầng, chỉ cần trung bình 30 stump mỗi cửa sổ nền thay vì 100.
+  \item Đối chiếu với năm thuật toán khác, HOG kết hợp SVM tuyến tính và mô hình cơ sở.
+  \item Phát hiện khuôn mặt bằng cửa sổ trượt đa tỷ lệ, đạt 98,2\% với 0,32 khung thừa mỗi ảnh trên 435
+  ảnh thực độc lập; so sánh với Haar Cascade của OpenCV (98,9\% và 0,07).
+  \item Xây dựng ứng dụng phát hiện khuôn mặt từ webcam và ảnh.
+\end{itemize}
 
 \section*{2. Hạn chế}
 \begin{itemize}
-\item Ảnh LFW có khuôn mặt gần chính diện và nằm giữa ảnh, nên kết quả có thể cao hơn
-khi áp dụng cho ảnh thực tế. Mô hình dễ bỏ sót khuôn mặt nghiêng nhiều, quay ngang hoặc
-bị che khuất.
-\item Tập test được dùng trong nhiều thực nghiệm, vì vậy kết quả có thể lạc quan.
-\item Tốc độ còn chậm hơn OpenCV nhiều lần.
-\item LFW chưa cân bằng về độ tuổi, giới tính và chủng tộc; nhóm chưa đánh giá riêng
-từng nhóm người.
+  \item \textbf{Mô hình:} dễ bỏ sót khuôn mặt ngược sáng, bị che hoặc nghiêng nhiều; còn báo nhầm ở vùng cổ,
+  chữ và tranh ảnh; chậm hơn OpenCV khoảng 12 lần trên ảnh thực.
+  \item \textbf{Dữ liệu:} ảnh huấn luyện là LFW, phần lớn là người nổi tiếng, gần chính diện; chưa cân bằng về
+  độ tuổi, giới tính và chủng tộc, và nhóm chưa đánh giá riêng từng nhóm người. Mẫu nền không có các vùng quanh
+  người.
+  \item \textbf{Đánh giá:} tập test LFW đã dùng nhiều lần nên kết quả trên tập này có thể lạc quan; tập ảnh thực
+  độc lập chỉ gồm ảnh một người, mặt lớn và gần chính diện.
+  \item \textbf{Cascade ba tầng:} các tầng sau chưa được huấn luyện thêm bằng mẫu nền khó nên FPR còn cao; hệ
+  thống cuối dùng cách loại sớm trong một bộ phân loại duy nhất.
 \end{itemize}
-
 
 \section*{3. Hướng phát triển}
 \begin{itemize}
-\item Thu thập và gán khung cho ảnh thực tế nhiều người, dùng làm tập đánh giá độc lập.
-\item Mở rộng ngân hàng đặc trưng, bổ sung đặc trưng xoay và nhiều vòng đào mẫu khó hơn.
-\item Viết phần quét bằng C++ hoặc Numba để tăng tốc.
-\item So sánh với HOG kết hợp SVM tuyến tính và các mô hình học sâu.
+  \item Thu thập và gán khung cho ảnh nhiều người, mặt nghiêng, che khuất và điều kiện ánh sáng khác
+  nhau, dùng làm tập đánh giá mới.
+  \item Bổ sung vào huấn luyện các mẫu nền lấy quanh người như tóc, cổ, tay, quần áo.
+  \item Huấn luyện từng tầng cascade bằng mẫu nền mà các tầng trước nhận nhầm, theo đúng quy trình
+  Viola--Jones, và mở rộng ngân hàng đặc trưng.
+  \item Viết phần quét cửa sổ bằng C++ hoặc Numba để tăng tốc.
+  \item Quét bằng HOG kết hợp SVM trên ảnh đầy đủ và so sánh với mô hình học sâu như MTCNN.
 \end{itemize}
-
 
 % =====================================================================
 %  TÀI LIỆU THAM KHẢO
@@ -3116,35 +3526,50 @@ từng nhóm người.
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
 
+\bibitem{bradski2000}
+G.~Bradski (2000), ``The OpenCV library'', \textit{Dr. Dobb's Journal of Software Tools}.
+
 \bibitem{breiman2001}
-L.~Breiman (2001), ``Random forests'', \textit{Machine Learning}, vol.~45,
-no.~1, pp.~5--32.
+L.~Breiman (2001), ``Random forests'', \textit{Machine Learning}, vol.~45, no.~1, pp.~5--32.
 
-\bibitem{pedregosa2011}
-F.~Pedregosa \textit{et al.} (2011), ``Scikit-learn: Machine learning in
-Python'', \textit{Journal of Machine Learning Research}, vol.~12,
-pp.~2825--2830.
+\bibitem{cortes1995}
+C.~Cortes and V.~Vapnik (1995), ``Support-vector networks'', \textit{Machine Learning}, vol.~20, no.~3, pp.~273--297.
 
-\bibitem{violajones2001}
-P. Viola and M. Jones, ``Rapid object detection using a boosted cascade of simple features,'' in \textit{Proc. CVPR}, 2001.
-
-\bibitem{freund1997}
-Y. Freund and R. E. Schapire, ``A decision-theoretic generalization of on-line learning and an application to boosting,'' \textit{J. Comput. Syst. Sci.}, vol. 55, no. 1, pp. 119--139, 1997.
-
-\bibitem{caltech101data}
-F.-F. Li, M. Andreeto, M. Ranzato, and P. Perona, ``Caltech 101,'' version 1.0, CaltechDATA, 2022. doi: 10.22002/D1.20086.
-
-\bibitem{lienhart2002}
-R. Lienhart and J. Maydt, ``An extended set of Haar-like features for rapid object detection,'' in \textit{Proc. ICIP}, 2002.
-
-\bibitem{zhang2016}
-K. Zhang, Z. Zhang, Z. Li, and Y. Qiao, ``Joint face detection and alignment using multitask cascaded convolutional networks,'' \textit{IEEE Signal Process. Lett.}, vol. 23, no. 10, pp. 1499--1503, 2016.
+\bibitem{dalal2005}
+N.~Dalal and B.~Triggs (2005), ``Histograms of oriented gradients for human detection'', \textit{Proc. IEEE CVPR}, vol.~1, pp.~886--893.
 
 \bibitem{deng2020}
-J. Deng, J. Guo, E. Ververas, I. Kotsia, and S. Zafeiriou, ``RetinaFace: Single-shot multi-level face localisation in the wild,'' in \textit{Proc. CVPR}, 2020.
+J.~Deng, J.~Guo, E.~Ververas, I.~Kotsia and S.~Zafeiriou (2020), ``RetinaFace: Single-shot multi-level face localisation in the wild'', \textit{Proc. IEEE/CVF CVPR}.
+
+\bibitem{freund1997}
+Y.~Freund and R.~E.~Schapire (1997), ``A decision-theoretic generalization of on-line learning and an application to boosting'', \textit{Journal of Computer and System Sciences}, vol.~55, no.~1, pp.~119--139.
+
+\bibitem{friedman2000}
+J.~Friedman, T.~Hastie and R.~Tibshirani (2000), ``Additive logistic regression: a statistical view of boosting'', \textit{The Annals of Statistics}, vol.~28, no.~2, pp.~337--407.
+
+\bibitem{hastie2009}
+T.~Hastie, S.~Rosset, J.~Zhu and H.~Zou (2009), ``Multi-class AdaBoost'', \textit{Statistics and Its Interface}, vol.~2, no.~3, pp.~349--360.
 
 \bibitem{huang2007}
-G. B. Huang, M. Ramesh, T. Berg, and E. Learned-Miller, ``Labeled Faces in the Wild: A database for studying face recognition in unconstrained environments,'' Univ. of Massachusetts, Amherst, Tech. Rep. 07-49, 2007.
+G.~B.~Huang, M.~Ramesh, T.~Berg and E.~Learned-Miller (2007), ``Labeled Faces in the Wild: A database for studying face recognition in unconstrained environments'', Technical Report 07-49, University of Massachusetts, Amherst.
+
+\bibitem{caltech101data}
+F.-F.~Li, M.~Andreeto, M.~Ranzato and P.~Perona (2022), ``Caltech 101'', version 1.0, CaltechDATA. DOI: 10.22002/D1.20086.
+
+\bibitem{lienhart2002}
+R.~Lienhart and J.~Maydt (2002), ``An extended set of Haar-like features for rapid object detection'', \textit{Proc. IEEE ICIP}.
+
+\bibitem{pedregosa2011}
+F.~Pedregosa \textit{et al.} (2011), ``Scikit-learn: Machine learning in Python'', \textit{Journal of Machine Learning Research}, vol.~12, pp.~2825--2830.
+
+\bibitem{vanderwalt2014}
+S.~van~der~Walt \textit{et al.} (2014), ``scikit-image: image processing in Python'', \textit{PeerJ}, vol.~2, e453.
+
+\bibitem{violajones2001}
+P.~Viola and M.~Jones (2001), ``Rapid object detection using a boosted cascade of simple features'', \textit{Proc. IEEE CVPR}.
+
+\bibitem{zhang2016}
+K.~Zhang, Z.~Zhang, Z.~Li and Y.~Qiao (2016), ``Joint face detection and alignment using multitask cascaded convolutional networks'', \textit{IEEE Signal Processing Letters}, vol.~23, no.~10, pp.~1499--1503.
 
 \end{thebibliography}
 
@@ -3155,210 +3580,115 @@ G. B. Huang, M. Ramesh, T. Berg, and E. Learned-Miller, ``Labeled Faces in the W
 \renewcommand{\bmchapname}{Phụ lục}
 \addtocontents{toc}{\protect\renewcommand{\protect\tocchapname}{\appendixname}}
 
-% Thay noi dung Phu luc A cu bang toan bo noi dung tep nay.
-% Giu lenh \appendix da co trong main.tex; khong them \appendix lan nua.
-% Giu lai Phu luc B nam sau phan nay.
-
 \chapter{Hướng dẫn cài đặt và chạy chương trình}
 \label{pl:huongdan}
+\section{Cài đặt}
+Yêu cầu Python 3.12. Mở Terminal tại thư mục gốc của dự án và chạy:
+\begin{lstlisting}[language={},numbers=none]
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+\end{lstlisting}
+Dữ liệu không nằm trên GitHub vì dung lượng và quyền sử dụng ảnh. Giải nén
+\path{du_lieu_nhom14.zip} vào thư mục gốc để có \path{data/processed/} và \path{data/raw/}. Riêng ứng
+dụng demo không cần dữ liệu này.
 
-Phụ lục hướng dẫn chạy notebook thực nghiệm tuần 6 và giao diện minh họa
-bộ phân loại cửa sổ ảnh của đề tài. Chương trình sử dụng dữ liệu đã xử lý
-và các mô hình của nhóm; mỗi ảnh con mức xám có kích thước
-$24 \times 24$ điểm ảnh được biểu diễn bằng 258 đặc trưng Haar-like.
-
-\section{Yêu cầu môi trường}
-
+\section{Chạy ứng dụng demo}
+Trên Windows, bấm đúp \path{CHAY_DEMO.bat}. Lần đầu tệp này tạo môi trường riêng và cài thư viện
+nên cần mạng. Cách khác:
+\begin{lstlisting}[language={},numbers=none]
+python demo_webcam.py
+\end{lstlisting}
 \begin{itemize}
-    \item Môi trường đã sử dụng: Windows 64-bit, Python 3.12.4;
-    có thể thao tác bằng Terminal trong Antigravity, Visual Studio Code
-    hoặc PowerShell.
-    \item Các thư viện thực nghiệm được ghi trong
-    \path{requirements-week6.txt}, gồm NumPy 2.4.6, pandas 3.0.5,
-    Scikit-learn 1.9.1, SciPy 1.18.1, Matplotlib 3.11.1,
-    Seaborn 0.13.2 và các thư viện hỗ trợ notebook.
-    \item Giao diện sử dụng Streamlit, joblib và Pillow.
-    Các phụ thuộc demo được cài bằng \path{requirements-demo.txt}.
-    Khi nạp các mô hình đã lưu, sử dụng môi trường tương thích với
-    môi trường xuất mô hình, đặc biệt là Scikit-learn 1.9.1.
-    \item Sử dụng trình duyệt web để mở giao diện Streamlit;
-    sử dụng Jupyter hoặc công cụ hỗ trợ notebook trong IDE để chạy
-    tệp thực nghiệm.
+  \item \textbf{Bật webcam} hoặc \textbf{Mở ảnh}: chọn nguồn ảnh.
+  \item Danh sách chọn mô hình: của nhóm, OpenCV hoặc so sánh cả hai.
+  \item \textbf{Độ chặt}: tăng để giảm báo nhầm, giảm để hạn chế bỏ sót.
+  \item \textbf{Mặt nhỏ nhất}: giá trị lớn chạy nhanh hơn nhưng bỏ qua khuôn mặt nhỏ.
+  \item \textbf{Lưu kết quả}: ghi ảnh đã vẽ khung vào thư mục \path{ket_qua_demo}.
 \end{itemize}
 
-\section{Chuẩn bị mã nguồn và dữ liệu}
+\section{Kiểm tra và chạy lại thực nghiệm}
+Lệnh sau huấn luyện lại các mô hình chính và so từng chỉ số với kết quả đã báo cáo:
+\begin{lstlisting}[language={},numbers=none]
+python chay_lai.py
+\end{lstlisting}
+\begin{table}[H]
+  \centering\small
+  \caption{Các kịch bản thực nghiệm}
+  \label{tab:kichban}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{6.2cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Tệp} & \textbf{Nội dung}\\
+    \midrule
+    \path{01_Week4_EDA_FaceDetection.ipynb} & Khảo sát, làm sạch và chia dữ liệu\\
+    \path{02_Week6_Training_FaceDetection.ipynb} & Mô hình cơ sở, sáu mô hình, kiểm định chéo, phân tích lỗi\\
+    \path{week8/run_tc3...tc7} & Chọn đặc trưng, độ sâu cây, tìm kiếm siêu tham số, đánh giá test\\
+    \path{eda_anh_con.py} & Quan hệ giữa đặc trưng và nhãn\\
+    \path{doi_chieu_hog.py} & HOG kết hợp SVM tuyến tính\\
+    \path{thi_nghiem.py} & NumPy so với Scikit-learn, khảo sát tham số, cascade\\
+    \path{phan_tich_adaboost.py} & Đường cong học tập, đặc trưng được chọn, từng tầng cascade\\
+    \path{train_v2.py}, \path{train_v3.py}, \path{chon_nguong_v3.py} & Huấn luyện và chọn ngưỡng mô hình cải tiến\\
+    \path{danh_gia_anh_thuc.py} & Đánh giá trên 435 ảnh thực, so với OpenCV\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
-Giải nén các gói \path{week6_review_bundle.zip} và
-\path{week6_demo_bundle.zip} vào cùng một thư mục gốc dự án.
-Thư mục này cần chứa:
+\section{Đoạn mã chính của AdaBoost}
+Vòng lặp dưới đây trích từ \path{adaboost_numpy.py}, tương ứng các công
+thức~\eqref{eq:eps}--\eqref{eq:capnhat}. Mỗi cột đặc trưng được sắp xếp một lần; tổng tích lũy của
+trọng số cho phép tính sai số tại mọi ngưỡng mà không cần duyệt lại dữ liệu.
+\begin{lstlisting}
+for _ in range(self.n_estimators):
+    ws = w[order]
+    pos = np.cumsum(ws * (ys > 0), axis=0)[:-1]
+    neg = np.cumsum(ws * (ys < 0), axis=0)[:-1]
+    total_neg = w[y < 0].sum()
+    # polarity +1: h(x) = face when x > threshold
+    err = pos + (total_neg - neg)
+    err_pos = np.where(valid, err, np.inf)
+    err_neg = np.where(valid, 1.0 - err, np.inf)
+    i_p, i_n = np.argmin(err_pos), np.argmin(err_neg)
+    if err_pos.flat[i_p] <= err_neg.flat[i_n]:
+        polarity, flat, e = 1.0, i_p, err_pos.flat[i_p]
+    else:
+        polarity, flat, e = -1.0, i_n, err_neg.flat[i_n]
+    if not e < 0.5:
+        break
+    row, j = np.unravel_index(flat, err.shape)
+    thr = (float(Xs[row, j]) + float(Xs[row + 1, j])) / 2
+    e = max(float(e), 1e-10)
+    alpha = 0.5 * self.learning_rate * np.log((1 - e) / e)
+    h = np.where(X[:, j] > thr, polarity, -polarity)
+    w *= np.exp(-alpha * y * h)
+    w /= w.sum()
+    stumps.append((int(j), thr, polarity, float(alpha)))
+\end{lstlisting}
 
+\section{Khi gặp lỗi}
 \begin{itemize}
-    \item Notebook \path{02_Week6_Training_FaceDetection.ipynb},
-    các tệp hướng dẫn \path{README_WEEK6.md}, \path{README_DEMO.md}
-    và hai tệp danh sách phụ thuộc.
-    \item Mã demo: \path{app_demo.py}, \path{haar_extractor.py}
-    và \path{train_export_demo.py}.
-    \item Thư mục \path{data/processed/}, gồm ảnh
-    \path{images_24x24.npy}, đặc trưng \path{haar_features.npy},
-    nhãn \path{labels.npy}, \path{metadata.csv},
-    \path{split_indices.npz}, \path{haar_dataset_splits.npz}
-    và \path{data_dictionary_haar.csv}.
-    \item Thư mục \path{models/demo/}, gồm bảy tệp mô hình
-    \texttt{.joblib} và tệp \path{demo_metadata.json}.
-    \item Thư mục \path{reports/tables/} chứa phân công fold,
-    giao thức ngưỡng và các bảng kết quả;
-    \path{reports/figures/} chứa các biểu đồ đã xuất.
+  \item \textbf{Thiếu tệp dữ liệu:} kiểm tra đã giải nén đúng vào thư mục gốc.
+  \item \textbf{Không mở được webcam:} đóng ứng dụng khác đang dùng camera và kiểm tra quyền camera của
+  Windows; có thể dùng chức năng mở ảnh thay thế.
+  \item \textbf{Lỗi} \texttt{CascadeClassifier}\textbf{:} đang dùng OpenCV bản 5; cài lại bằng
+  \path{requirements.txt}.
 \end{itemize}
-
-Toàn bộ dữ liệu gồm 3.589 ảnh con: tập train có 2.511 mẫu,
-validation có 540 mẫu và test có 538 mẫu. Giữ nguyên các tệp phân chia
-và phân công fold để chạy lại theo đúng thiết kế thực nghiệm.
-
-\section{Cài đặt các thư viện}
-
-Mở Terminal tại thư mục gốc dự án. Ví dụ dưới đây sử dụng PowerShell
-và đường dẫn trên máy thực nghiệm; trên máy khác, thay đường dẫn
-bằng vị trí đã giải nén:
-
-\begin{lstlisting}[language={},numbers=none]
-cd "C:\Users\mrddd\Documents\FaceDetection_Week4"
-python --version
-python -m pip install -r requirements-week6.txt
-python -m pip install -r requirements-demo.txt
-\end{lstlisting}
-
-Sử dụng cùng một trình thông dịch Python để cài thư viện và chạy chương
-trình. Có thể kiểm tra phiên bản Scikit-learn bằng lệnh:
-
-\begin{lstlisting}[language={},numbers=none]
-python -c "import sklearn; print(sklearn.__version__)"
-\end{lstlisting}
-
-Đối với các mô hình đã được bàn giao, phiên bản Scikit-learn ghi nhận
-trong thông tin xuất mô hình là \texttt{1.9.1}.
-
-\section{Chạy notebook thực nghiệm tuần 6}
-
-\begin{enumerate}
-    \item Mở thư mục gốc dự án trong IDE hoặc Jupyter và mở
-    \path{02_Week6_Training_FaceDetection.ipynb}.
-    Thư mục làm việc của notebook phải là thư mục chứa
-    \path{data/processed/} và \path{reports/}.
-    \item Chọn kernel thuộc môi trường Python đã cài các thư viện ở trên.
-    \item Chọn thao tác khởi động lại kernel và chạy toàn bộ các ô mã
-    theo thứ tự từ trên xuống dưới
-    (\textit{Restart Kernel and Run All Cells}).
-    \item Kiểm tra các thông báo về kích thước dữ liệu, phân chia theo nhóm,
-    kiểm định chéo, lựa chọn ngưỡng và bảng kết quả; sau đó lưu notebook
-    để giữ lại đầu ra thực thi.
-\end{enumerate}
-
-Notebook sử dụng tập train để huấn luyện và kiểm định chéo 5 fold,
-tập validation giữ riêng để lựa chọn ngưỡng, và tập test để đánh giá cuối
-theo cấu hình, ngưỡng đã xác định từ train/validation.
-Việc chạy lại phục vụ kiểm tra khả năng tái lập; kết quả test không được
-dùng để lựa chọn lại cấu hình hoặc ngưỡng nhằm cải thiện số liệu đã báo cáo.
-Các bảng và hình được lưu trong \path{reports/tables/}
-và \path{reports/figures/}.
-
-\section{Khởi chạy và thao tác trên giao diện demo}
-
-Các mô hình đã fit được cung cấp sẵn trong \path{models/demo/}.
-Để mở giao diện, chạy lệnh sau từ thư mục gốc dự án:
-
-\begin{lstlisting}[language={},numbers=none]
-python -m streamlit run app_demo.py
-\end{lstlisting}
-
-Nếu lần khởi chạy đầu tiên yêu cầu nhập email, có thể để trống và nhấn
-\texttt{Enter}. Mở địa chỉ ở dòng \texttt{Local URL} do Terminal hiển thị,
-thường là \url{http://localhost:8501}. Giữ Terminal hoạt động trong khi
-sử dụng; nhấn \texttt{Ctrl + C} tại Terminal để dừng chương trình.
-
-Đối với phiên bản minh họa phân loại ảnh con đã bàn giao,
-thực hiện theo trình tự:
-
-\begin{enumerate}
-    \item Chọn thuật toán tại thanh bên; mặc định là AdaBoost.
-    \item Chọn ảnh thuộc tập train bằng chỉ số dòng toàn cục,
-    mã \texttt{source\_id} hoặc nút chọn ngẫu nhiên.
-    Có thể lọc lớp face hoặc non-face để chọn mẫu minh họa.
-    \item Nhấn nút dự đoán mẫu. Chương trình trích xuất 258 đặc trưng
-    từ ảnh đã chọn và đưa vào Pipeline để tính nhãn dự đoán.
-    Nhãn thực tế chỉ dùng để đối chiếu kết quả.
-    \item Nhấn nút so sánh sáu mô hình để xem các nhãn dự đoán
-    trên cùng một ảnh. Có thể bật thêm DummyClassifier làm mốc cơ sở.
-    \item Khi sử dụng tùy chọn ngưỡng validation, kiểm tra thông tin
-    mô hình và ngưỡng đi kèm. Nếu chưa xác nhận được sự tương ứng,
-    tắt tùy chọn này để dùng phương thức \texttt{Pipeline.predict()}.
-\end{enumerate}
-
-Các mẫu train được sử dụng để minh họa thao tác và quá trình suy luận.
-Kết quả trên những mẫu này không thay thế đánh giá trên validation/test
-giữ riêng. Điểm quyết định hoặc xác suất ước lượng của một mẫu không
-phải là chỉ số Accuracy của mô hình.
-
-\section{Xuất lại mô hình khi cần}
-
-Nếu cần tạo lại các tệp mô hình từ mã nguồn và dữ liệu đã bàn giao,
-sử dụng đúng môi trường thực nghiệm và chạy:
-
-\begin{lstlisting}[language={},numbers=none]
-python train_export_demo.py
-\end{lstlisting}
-
-Script kiểm tra bộ trích xuất đặc trưng, fit các Pipeline trên
-2.511 mẫu train và lưu mô hình vào \path{models/demo/}.
-Chỉ thực hiện bước này khi cần tái tạo mô hình; các lần mở demo thông thường
-sử dụng trực tiếp các tệp đã lưu.
-Sau khi xuất lại, cần đối chiếu mô hình trước khi áp dụng ngưỡng
-validation đi kèm, vì ngưỡng phụ thuộc vào điểm số của mô hình cụ thể.
-
-\section{Kiểm tra khi chương trình gặp lỗi}
-
-\begin{itemize}
-    \item \textbf{Thiếu thư viện:} kiểm tra trình thông dịch hoặc kernel
-    đang sử dụng, rồi cài phụ thuộc bằng \texttt{python -m pip}
-    trong đúng môi trường đó.
-    \item \textbf{Không tìm thấy dữ liệu hoặc tệp mô hình:}
-    đối chiếu cấu trúc thư mục ở trên, vị trí giải nén và thư mục làm việc.
-    Các tệp mô hình cần nằm trong \path{models/demo/}.
-    \item \textbf{Cảnh báo khác phiên bản khi nạp mô hình:}
-    đối chiếu phiên bản thư viện với \path{demo_metadata.json}
-    và môi trường đã dùng để xuất mô hình.
-    \item \textbf{Không mở được giao diện:} đọc thông báo trong Terminal
-    và truy cập đúng \texttt{Local URL} của phiên chạy hiện tại.
-    Nếu cổng mặc định đang được sử dụng, có thể chọn cổng khác:
-\end{itemize}
-
-\begin{lstlisting}[language={},numbers=none]
-python -m streamlit run app_demo.py --server.port 8502
-\end{lstlisting}
-
-\paragraph{Phạm vi phiên bản được hướng dẫn.}
-Gói demo được đối chiếu trong phụ lục này minh họa tầng phân loại
-cửa sổ ảnh $24 \times 24$. Hướng dẫn tự động định vị và vẽ khung khuôn mặt
-trên ảnh đầy đủ sẽ được bổ sung khi mô-đun phát hiện tương ứng được
-hoàn thiện và kiểm tra. Các chỉ số thực nghiệm hiện có cần được diễn giải
-đúng ở mức phân loại cửa sổ ảnh.
 
 \chapter{Nhật ký đóng góp của các thành viên}
 \label{pl:nhatky}
-\begin{table}[H]
-  \centering
-  \caption{Nhật ký công việc theo tuần}
-  \label{tab:nhatky}
-  \small
-  \begin{tabularx}{\textwidth}{
-    >{\centering\arraybackslash}p{0.8cm}
-    >{\centering\arraybackslash}p{1.8cm}
-    p{2.5cm}
-    X}
-    \toprule
-    \textbf{Tuần} & \textbf{Ngày} & \textbf{Thành viên} & \textbf{Công việc / commit} \\
-    \midrule
-
-    1 & 24/10/2026 & \svAten &
+{\small\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{>{\centering\arraybackslash}p{1cm} >{\centering\arraybackslash}p{2cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{7.9cm}}
+\caption{Nhật ký công việc theo tuần}\label{tab:nhatky}\\
+\toprule
+\textbf{Tuần} & \textbf{Ngày} & \textbf{Thành viên} & \textbf{Công việc / commit} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Tuần} & \textbf{Ngày} & \textbf{Thành viên} & \textbf{Công việc / commit} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & 24/10/2026 & \svAten &
     Tìm hiểu đề tài phát hiện khuôn mặt người trong ảnh, xác định mục tiêu và phạm vi bài toán. \\
 
     1 & 25/10/2026 & \svBten &
@@ -3427,9 +3757,19 @@ hoàn thiện và kiểm tra. Các chỉ số thực nghiệm hiện có cần �
     6 & 13/11/2026 & \svAten, \svBten &
     Cùng rà soát báo cáo, hoàn thiện nhật ký đóng góp và chuẩn bị nội dung vấn đáp. \\
 
-    \bottomrule
-  \end{tabularx}
-\end{table}
+    7--8 & \canbosung{ngày} & \canbosung{tên} &
+    \canbosung{việc đã làm: tối ưu, so sánh, đánh giá test (thư mục week8)} \\
+
+    8 & 27/11/2026 & \svBten &
+    Đưa mã nguồn, kết quả và báo cáo đến tuần 8 lên GitHub (commit \texttt{ac17145}). \\
+
+    9 & 24/12/2026 & \svBten &
+    Bổ sung AdaBoost NumPy, cascade, dữ liệu nền, mô hình v3, ứng dụng webcam và so sánh OpenCV, có hỗ trợ
+    của Claude (commit \texttt{9f39e12}). \\
+
+    9 & \canbosung{ngày} & \svAten &
+    \canbosung{việc đã làm, ví dụ kiểm tra lại số liệu, thử demo, chỉnh sửa báo cáo} \\
+\end{longtable}}
 
 
 \end{document}

@@ -1,0 +1,17 @@
+# Dùng cho TOÀN BỘ dự án: notebook, thực nghiệm, demo webcam và demo Streamlit.
+# Python 3.12.  Cài:  python -m pip install -r requirements.txt
+numpy==2.4.6
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+scikit-image==0.26.0
+joblib>=1.3.0
+pillow>=10.0.0
+matplotlib==3.11.1
+seaborn==0.13.2
+# Bản 5 đã bỏ CascadeClassifier nên phải dùng bản 4
+opencv-python<5
+streamlit>=1.30.0
+ipykernel==7.4.0
+nbformat==5.11.1
+nbclient==0.10.4
